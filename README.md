@@ -1,1 +1,1 @@
-# HydroLodge-App-Prototype
+# HydroLodge-Companion-App
