@@ -1,1 +1,7 @@
 # HydroLodge-Companion-App
+
+**Packages Need to Run Code:**
+* Expo SDK 54
+* npm 11.9.0
+* Node.js 24.14.0 (LTS)
+     * An .nvmrc file has been made so that the project requires node.js version 24 to be used   
