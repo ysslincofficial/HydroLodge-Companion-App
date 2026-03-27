@@ -1,0 +1,52 @@
+import { StyleSheet } from 'react-native';
+
+export default StyleSheet.create({
+    bodyText:{
+        fontSize: 14,
+        fontFamily: 'sans-serif'
+    },
+    errorMessage:{
+       color: '#FF0000',
+       fontSize: 12,
+        fontFamily: 'sans-serif'
+    },
+    headerDefault:{
+        fontSize: 32,
+        fontFamily: 'sans-serif'
+    },
+    subtitle:{
+        fontSize: 20,
+        fontFamily: 'sans-serif'
+    },
+    button: {
+        borderRadius: 10,
+        borderColor: '#252525',
+        borderWidth: 3,
+        paddingVertical: 10,
+        paddingHorizontal: 15,
+        backgroundColor: '#8DC63F',
+        shadowColor: 'black',
+        shadowOffset: {width: 2, height: 2},
+        shadowRadius: 15,
+        shadowOpacity: 1,
+        elevation: 4,
+        width: 150
+    },
+    buttonText: {
+        color: '#252525',
+        fontWeight: 'bold',
+        fontSize: 16,
+        textAlign: 'center',
+    },
+    input: {
+        borderWidth: 1, 
+        padding: 12, 
+        fontSize: 16, 
+        borderRadius: 8,
+        borderColor: '#ddd',
+        marginBottom: 16, 
+        backgroundColor: '#fff',
+        width: 350
+  },
+
+});
