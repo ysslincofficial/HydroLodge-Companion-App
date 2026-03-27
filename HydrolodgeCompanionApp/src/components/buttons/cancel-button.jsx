@@ -1,5 +1,6 @@
 
 import { StyleSheet, TouchableOpacity, Text, View } from 'react-native';
+import styles from '../../style';
 
 export default function CancelButton({ onPress }) {
   return (
@@ -11,25 +12,6 @@ export default function CancelButton({ onPress }) {
   );
 }
 
-const styles = StyleSheet.create({
-  button: {
-    borderRadius: 10,
-    borderColor: '#252525',
-    borderWidth: 3,
-    paddingVertical: 10,
-    paddingHorizontal: 15,
-    backgroundColor: '#8DC63F',
-    shadowColor: 'black',
-    shadowOffset: {width: 2, height: 2},
-    shadowRadius: 15,
-    shadowOpacity: 1,
-    elevation: 4,
-    width: 150
-  },
-  buttonText: {
-    color: '#252525',
-    fontWeight: 'bold',
-    fontSize: 16,
-    textAlign: 'center',
-  }
+const localStyles = StyleSheet.create({
+
 });

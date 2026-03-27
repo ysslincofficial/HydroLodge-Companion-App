@@ -11,6 +11,11 @@ import CancelButton from "../components/buttons/cancel-button";
 import LandingPageTile from "../components/buttons/landing-page-tile";
 import SearchButton from "../components/buttons/search-button";
 import AddButton from "../components/buttons/add-button";
+import PasswordTextInput from '../components/input-fields/password-text-input';
+import ConfirmPasswordTextInput from "../components/input-fields/confirm-password-text-input";
+import EmailTextInput from "../components/input-fields/email-text-input";
+import GenericTextInput from "../components/input-fields/generic-text-input";
+import SearchBarTextInput from "../components/input-fields/search-bar-text-input";
 
 export default function ComponentsPreview() {
   return (
@@ -33,6 +38,12 @@ export default function ComponentsPreview() {
       <LandingPageTile text="education"/>
       <SearchButton/>
       <AddButton/>
+      <PasswordTextInput/>
+      <ConfirmPasswordTextInput/>
+      <EmailTextInput/>
+      <GenericTextInput/>
+      <SearchBarTextInput/>
+
      </View>
     </ScrollView>
   );
