@@ -16,6 +16,12 @@ import ConfirmPasswordTextInput from "../components/input-fields/confirm-passwor
 import EmailTextInput from "../components/input-fields/email-text-input";
 import GenericTextInput from "../components/input-fields/generic-text-input";
 import SearchBarTextInput from "../components/input-fields/search-bar-text-input";
+import ArticlePreviewCard from "../components/article-preview-card";
+import ArticleFullCard from "../components/article-full-card";
+import EventCard from "../components/event-card";
+import ProgressBar from "../components/progress-bar";
+import StopLightBox from "../components/stop-light-box";
+import LayerSelectionBar from "../components/layer-selection-bar";
 
 export default function ComponentsPreview() {
   return (
@@ -25,6 +31,7 @@ export default function ComponentsPreview() {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
+        marginBottom: 100
       }}
     >
       <Text>Edit app/index.tsx to edit this screen.</Text>
@@ -43,7 +50,12 @@ export default function ComponentsPreview() {
       <EmailTextInput/>
       <GenericTextInput/>
       <SearchBarTextInput/>
-
+      <ArticlePreviewCard title="Example Title" bodyText="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. "/>
+      <ArticleFullCard title="Example Title" subtitle="subtitle here"bodyText="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. "/>
+      <EventCard date="Feb 23" bodyText="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. "/>
+      <ProgressBar stage="2"></ProgressBar>
+      <StopLightBox text="80%" ranking="3"></StopLightBox>
+      <LayerSelectionBar stage="Bottom"/>
      </View>
     </ScrollView>
   );
