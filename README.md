@@ -7,6 +7,7 @@
      * A .nvmrc file has been made so that the project requires node.js version 24 to be used  
 
 **To Start Expo**
+* in VSCode: Terminal > New Terminal. Ensure terminal set to use 'bash'
 * cd HydrolodgeCompanionApp
 * npx expo start
 * a <--brings you to Android Studio emulator 

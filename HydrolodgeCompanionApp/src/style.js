@@ -3,7 +3,8 @@ import { StyleSheet } from 'react-native';
 export default StyleSheet.create({
     bodyText:{
         fontSize: 14,
-        fontFamily: 'sans-serif'
+        fontFamily: 'sans-serif',
+        textAlign: 'left'
     },
     errorMessage:{
        color: '#FF0000',
@@ -12,7 +13,9 @@ export default StyleSheet.create({
     },
     headerDefault:{
         fontSize: 32,
-        fontFamily: 'sans-serif'
+        fontFamily: 'sans-serif',
+        textAlign: 'center',
+        fontWeight: 'bold'
     },
     subtitle:{
         fontSize: 20,
@@ -29,7 +32,7 @@ export default StyleSheet.create({
         shadowOffset: {width: 2, height: 2},
         shadowRadius: 15,
         shadowOpacity: 1,
-        elevation: 4,
+        elevation: 1,
         width: 150
     },
     buttonText: {
