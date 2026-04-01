@@ -7,7 +7,15 @@ import {
   Text,         // Text display
   TextInput,    // Input field for text
   StyleSheet,   // For styling components
+  ScrollView,
 } from 'react-native';
+import ButtonDefault from '../components/buttons/button-default';
+import PasswordTextInput from '../components/input-fields/password-text-input';
+import EmailTextInput from "../components/input-fields/email-text-input";
+import ButtonQuarterWidth from "../components/buttons/button-quarter-width";
+import ConfirmPasswordTextInput from '../components/input-fields/confirm-password-text-input';
+import GenericTextInput from '../components/input-fields/generic-text-input';
+import styles from '../style'
 
 // Function to evaluate password strength
 const getPasswordStrength = (password) => {
@@ -55,11 +63,35 @@ const getPasswordStrength = (password) => {
 };
 
 // Main App component
-export default function PasswordTextInput() {
+export default function RegistraitonPage() {
   // State to store password input
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState('');
+  const [confirmPassword, setconfirmPassword] = useState('');
   // Destructure password strength details
   const { score, label, suggestions } = getPasswordStrength(password);
+
+const Register = async (e) => {
+  e.preventDefault();
+  const dataToSend = [firstName, lastName, email, password];
+
+
+  try {
+  const response = await fetch('API ENDPOINT HERE', {
+  method: 'POST',
+  headers: {
+  'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({ myDataArray: dataToSend }),
+  });
+  const result = await response.json();
+  console.log("Success:", result);
+  } catch (error) {
+  console.error("couldn't send data:", error);
+  }
+};
 
   // Function to get color based on strength label
   const getColor = () => {
@@ -77,11 +109,64 @@ export default function PasswordTextInput() {
 
   // Render UI
   return (
-    <View style={styles.container}>
-      {/* Title */}
-      <Text style={styles.title}>Password Validator</Text>
+    <View style={registraitonStyles.container}>
+      
+      <Text 
+      style={
+          styles.headerDefault
+          }>
+              ACCOUNT<br/>REGISTRATION
+      </Text>
 
-      {/* Password input field */}
+
+      <Text 
+      style={{
+          textAlign:'left', 
+          width:'100%', 
+          paddingLeft:'35px',
+          paddingTop: '30px'
+      }}>  
+              <b>First Name:</b>
+      </Text>
+      <GenericTextInput  
+        value={firstName}
+        onChangeText={setFirstName}
+        placeholder= "First Name"/>
+
+      <Text 
+      style={{
+          textAlign:'left', 
+          width:'100%', 
+          paddingLeft:'35px'
+      }}>  
+              <b>Last Name:</b>
+      </Text>  
+      <GenericTextInput
+        value={lastName}
+        onChangeText={setLastName}
+        placeholder= "Last Name"/>
+
+        <Text 
+      style={{
+          textAlign:'left', 
+          width:'100%', 
+          paddingLeft:'35px'
+      }}>  
+              <b>Email:</b>
+      </Text>
+      <EmailTextInput
+        value={email}
+        onChangeText={setEmail}
+      />
+
+      <Text 
+      style={{
+          textAlign:'left', 
+          width:'100%', 
+          paddingLeft:'35px'
+      }}>  
+              <b>Password:</b>
+      </Text>
       <TextInput
         style={styles.input}
         secureTextEntry // Hide input text
@@ -90,10 +175,23 @@ export default function PasswordTextInput() {
         onChangeText={setPassword} // Update password state on change
       />
 
+      <Text 
+      style={{
+          textAlign:'left', 
+          width:'100%', 
+          paddingLeft:'35px'
+      }}>  
+              <b>Confirm Password:</b>
+      </Text>
+      <ConfirmPasswordTextInput
+        value={confirmPassword}
+        onChangeText={setconfirmPassword}
+        />
+
       {/* Strength meter bar */}
       <View
         style={[
-          styles.strengthMeter,
+          registraitonStyles.strengthMeter,
           {
             backgroundColor: getColor(), // Color based on strength
             width: `${(score / 5) * 100}%`, // Width proportional to score
@@ -102,50 +200,52 @@ export default function PasswordTextInput() {
       />
 
       {/* Strength label */}
-      <Text style={[styles.label, { color: getColor() }]}>
+      <Text style={[registraitonStyles.label, { color: getColor() }]}>
         Strength: {label}
       </Text>
 
       {/* Suggestions box, shown if there are suggestions */}
       {suggestions.length > 0 && (
-        <View style={styles.suggestionBox}>
-          <Text style={styles.suggestionTitle}>
+        <View style={registraitonStyles.suggestionBox}>
+          <Text style={registraitonStyles.suggestionTitle}>
             Suggestions to improve password:
           </Text>
           {/* List each suggestion */}
           {suggestions.map((s, index) => (
-            <Text key={index} style={styles.suggestionText}>
+            <Text key={index} style={registraitonStyles.suggestionText}>
               • {s}
             </Text>
           ))}
         </View>
       )}
+
+      <ButtonDefault 
+      
+      text="REGISTER" 
+      onPress={Register}/>
+
     </View>
   );
 }
 
 // Styles for the components
-const styles = StyleSheet.create({
+const registraitonStyles = StyleSheet.create({
+ 
   container: {
-    padding: 24, // Padding around content
-    flex: 1, // Fill available space
-    backgroundColor: '#f7f7f7', // Light background color
-  },
-  title: {
-    fontSize: 24, // Large font size
-    marginBottom: 20, // Space below title
-    paddingTop: 30, // Space above title
-    fontWeight: 'bold', // Bold text
-    textAlign: 'center', // Centered text
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: '#F7F5F3'
   },
   input: {
-    borderWidth: 1, // Border thickness
-    padding: 12, // Padding inside input
-    fontSize: 16, // Font size
-    borderRadius: 8, // Rounded corners
-    borderColor: '#ddd', // Border color
-    marginBottom: 16, // Space below input
-    backgroundColor: '#fff', // White background
+    borderWidth: 1, 
+        padding: 12, 
+        fontSize: 16, 
+        borderRadius: 8,
+        borderColor: '#ddd',
+        marginBottom: 16, 
+        backgroundColor: '#fff',
+        width: 350
   },
   strengthMeter: {
     height: 8, // Height of meter bar
