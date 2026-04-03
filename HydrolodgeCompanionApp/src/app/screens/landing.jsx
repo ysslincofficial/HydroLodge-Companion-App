@@ -10,11 +10,10 @@ export default function Landing() {
            <NavBar/>
             <Text style={[style.headerDefault]}>Landing</Text>
             <View style={{paddingTop: 175, flex: 1, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 20}}>
-            <LandingPageTile text='Articles' onPress={() => router.navigate('/screens/articles/articles-home')}/>
-            <LandingPageTile text='Plant Monitoring' onPress={() => router.navigate('/screens/plant-monitoring/user-level/user-units')}/>
-            <LandingPageTile text='Kids Corner' onPress={() => router.navigate('/screens/kids-corner')}/>
-            <LandingPageTile text='Events' onPress={() => router.navigate('/screens/events')}/>
-                
+            <LandingPageTile text='Articles' iconName={"book-open"} onPress={() => router.navigate('/screens/articles/articles-home')}/>
+            <LandingPageTile text='Plant Monitoring' iconName={"leaf"} onPress={() => router.navigate('/screens/plant-monitoring/user-level/user-units')}/>
+            <LandingPageTile text='Kids Corner' iconName={"child-reaching"}onPress={() => router.navigate('/screens/kids-corner')}/>
+            <LandingPageTile text='Events' iconName={"calendar-days"}onPress={() => router.navigate('/screens/events')}/>
         </View>
         </View>
         
