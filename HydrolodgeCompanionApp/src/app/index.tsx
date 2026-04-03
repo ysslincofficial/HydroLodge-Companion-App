@@ -12,7 +12,7 @@ export default function Index() {
       <View style={{flex:1, flexDirection: 'column', backgroundColor: 'white',paddingTop: 60, padding: 5}}>
         <NavBar/>
         <ButtonDefault text="to events screen" onPress={()=>{router.navigate("/events")}} />
-      </View>
+      </View> 
     </ScrollView>
   )
 }
