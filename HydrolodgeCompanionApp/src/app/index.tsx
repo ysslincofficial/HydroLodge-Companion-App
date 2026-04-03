@@ -1,22 +1,13 @@
-import ComponentsPreview from "../screens/components-preview";
-import { useRouter } from "expo-router"
-import ButtonDefault from "../components/buttons/button-default";
-import { ScrollView, View } from 'react-native';
-import NavBar from "../components/nav-bar/nav-bar";
-import LoginPage from "../screens/login-page";
-import RegistrationPage from "../screens/registration-page";
+import { Redirect, useRouter } from "expo-router"
 
 export default function Index() {
-  const router = useRouter()
 
-  return (
-    <ScrollView>
-      <View style={{flex:1, flexDirection: 'column', backgroundColor: 'white',paddingTop: 60, padding: 5}}>
-        <NavBar/>
-        <ButtonDefault text="to events screen" onPress={()=>{router.navigate("/events")}} />
-          <LoginPage/>
-          <RegistrationPage/>
-      </View> 
-    </ScrollView>
-  )
+  const loggedIn = false
+
+  // to set a page to render by default, return a Redirect with the href to that screen above this comment
+  if (loggedIn) {
+    return <Redirect href='/screens/landing'/>  
+  } else {
+    return <Redirect href="/screens/login" />
+  }
 }
