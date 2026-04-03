@@ -41,4 +41,3 @@ const localStyles = StyleSheet.create({
         height: 50
     }
 });
-
