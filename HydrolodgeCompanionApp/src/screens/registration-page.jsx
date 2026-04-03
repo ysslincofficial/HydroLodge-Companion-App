@@ -2,13 +2,7 @@
 // Import useState hook from React
 import { useState } from 'react';
 // Import core UI components and utilities from react-native
-import {
-  View,         // Container for layout
-  Text,         // Text display
-  TextInput,    // Input field for text
-  StyleSheet,   // For styling components
-  ScrollView,
-} from 'react-native';
+import {  View, Text, TextInput, StyleSheet, ScrollView} from 'react-native';
 import ButtonDefault from '../components/buttons/button-default';
 import PasswordTextInput from '../components/input-fields/password-text-input';
 import EmailTextInput from "../components/input-fields/email-text-input";
@@ -63,7 +57,7 @@ const getPasswordStrength = (password) => {
 };
 
 // Main App component
-export default function RegistraitonPage() {
+export default function RegistrationPage() {
   // State to store password input
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -109,66 +103,21 @@ const Register = async (e) => {
 
   // Render UI
   return (
-    <View style={registraitonStyles.container}>
+    <View style={registrationStyles.container}>
       
-      <Text 
-      style={
-          styles.headerDefault
-          }>
-              ACCOUNT<br/>REGISTRATION
-      </Text>
+      <Text style={styles.headerDefault}>ACCOUNT REGISTRATION</Text>
 
+      <Text style={styles.fieldNames}>First Name:</Text>
+      <GenericTextInput value={firstName} onChangeText={setFirstName} placeholder= "First Name"/>
 
-      <Text 
-      style={{
-          textAlign:'left', 
-          width:'100%', 
-          paddingLeft:'35px',
-          paddingTop: '30px'
-      }}>  
-              <b>First Name:</b>
-      </Text>
-      <GenericTextInput  
-        value={firstName}
-        onChangeText={setFirstName}
-        placeholder= "First Name"/>
+      <Text style={styles.fieldNames}> Last Name:</Text>  
+      <GenericTextInput value={lastName} onChangeText={setLastName} placeholder= "Last Name"/>
 
-      <Text 
-      style={{
-          textAlign:'left', 
-          width:'100%', 
-          paddingLeft:'35px'
-      }}>  
-              <b>Last Name:</b>
-      </Text>  
-      <GenericTextInput
-        value={lastName}
-        onChangeText={setLastName}
-        placeholder= "Last Name"/>
+      <Text style={styles.fieldNames}> Email:</Text>
+      <EmailTextInput value={email} onChangeText={setEmail}/>
 
-        <Text 
-      style={{
-          textAlign:'left', 
-          width:'100%', 
-          paddingLeft:'35px'
-      }}>  
-              <b>Email:</b>
-      </Text>
-      <EmailTextInput
-        value={email}
-        onChangeText={setEmail}
-      />
-
-      <Text 
-      style={{
-          textAlign:'left', 
-          width:'100%', 
-          paddingLeft:'35px'
-      }}>  
-              <b>Password:</b>
-      </Text>
-      <TextInput
-        style={styles.input}
+      <Text style={styles.fieldNames}> Password: </Text>
+      <TextInput style={styles.input} 
         secureTextEntry // Hide input text
         placeholder="Enter your password"
         value={password}
@@ -176,23 +125,11 @@ const Register = async (e) => {
       />
 
       <Text 
-      style={{
-          textAlign:'left', 
-          width:'100%', 
-          paddingLeft:'35px'
-      }}>  
-              <b>Confirm Password:</b>
-      </Text>
-      <ConfirmPasswordTextInput
-        value={confirmPassword}
-        onChangeText={setconfirmPassword}
-        />
+      style={styles.fieldNames}> Confirm Password:</Text>
+      <ConfirmPasswordTextInput value={confirmPassword} onChangeText={setconfirmPassword} />
 
       {/* Strength meter bar */}
-      <View
-        style={[
-          registraitonStyles.strengthMeter,
-          {
+      <View style={[registrationStyles.strengthMeter,{
             backgroundColor: getColor(), // Color based on strength
             width: `${(score / 5) * 100}%`, // Width proportional to score
           },
@@ -200,36 +137,33 @@ const Register = async (e) => {
       />
 
       {/* Strength label */}
-      <Text style={[registraitonStyles.label, { color: getColor() }]}>
+      <Text style={[registrationStyles.label, { color: getColor() }]}>
         Strength: {label}
       </Text>
 
       {/* Suggestions box, shown if there are suggestions */}
       {suggestions.length > 0 && (
-        <View style={registraitonStyles.suggestionBox}>
-          <Text style={registraitonStyles.suggestionTitle}>
+        <View style={registrationStyles.suggestionBox}>
+          <Text style={registrationStyles.suggestionTitle}>
             Suggestions to improve password:
           </Text>
           {/* List each suggestion */}
           {suggestions.map((s, index) => (
-            <Text key={index} style={registraitonStyles.suggestionText}>
+            <Text key={index} style={registrationStyles.suggestionText}>
               • {s}
             </Text>
           ))}
         </View>
       )}
 
-      <ButtonDefault 
-      
-      text="REGISTER" 
-      onPress={Register}/>
+      <ButtonDefault text="REGISTER" onPress={Register}/>
 
     </View>
   );
 }
 
 // Styles for the components
-const registraitonStyles = StyleSheet.create({
+const registrationStyles = StyleSheet.create({
  
   container: {
     flex: 1,

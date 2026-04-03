@@ -50,6 +50,12 @@ export default StyleSheet.create({
         marginBottom: 16, 
         backgroundColor: '#fff',
         width: 350
-  },
+    },
+      fieldNames:{
+            textAlign:'left', 
+            width:'100%', 
+            paddingLeft:'30', 
+            fontWeight: 'bold'
+        }
 
 });
