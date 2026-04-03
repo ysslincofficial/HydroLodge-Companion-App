@@ -7,7 +7,7 @@ export default function LandingPageTile({ text, onPress }) {
     <TouchableOpacity onPress={onPress}>
       <View style={[styles.button,localStyles.button]}>
         <Image style={localStyles.icon}   source={require('../../../assets/images/react-logo.png')}/>
-        <Text style={styles.buttonText}>Home Page Tile</Text>
+        <Text style={styles.buttonText}>{text}</Text>
       </View>
     </TouchableOpacity>
   );
@@ -18,6 +18,7 @@ const localStyles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 10,
     width: 150,
+    height: 150,
     alignItems: 'center'
   },
    icon:{
