@@ -1,6 +1,7 @@
 import NavBarOpen from "./nav-bar-open";
 import NavBarClosed from "./nav-bar-closed";
 import { useState } from "react";
+
 export default function NavBar(){
     const [isOpen, setIsOpen] = useState(false);
 
