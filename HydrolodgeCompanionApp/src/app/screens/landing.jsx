@@ -7,8 +7,8 @@ export default function Landing() {
     const router = useRouter()
     return (
         <View style={{marginTop: 50}}>
-           <NavBar/>
-            <Text style={[style.headerDefault]}>Landing</Text>
+           <NavBar backBool="True"/>
+            <Text style={[style.headerDefault]}>Landing Page</Text>
             <View style={{paddingTop: 175, flex: 1, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 20}}>
             <LandingPageTile text='Articles' iconName={"book-open"} onPress={() => router.navigate('/screens/articles/articles-home')}/>
             <LandingPageTile text='Plant Monitoring' iconName={"leaf"} onPress={() => router.navigate('/screens/plant-monitoring/user-level/user-units')}/>

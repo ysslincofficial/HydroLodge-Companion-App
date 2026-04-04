@@ -5,23 +5,31 @@
 import {View, StyleSheet, Alert} from 'react-native'
 import AntDesign from '@expo/vector-icons/AntDesign';
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
-import NavBarOpen from './nav-bar-open';
+import { usePathname, useRouter } from 'expo-router';
 
-export default function NavBarClosed({onOpen}){
-    
+export default function NavBarClosed({onOpen, backBool}){
+    const router = useRouter()
+    const pathname = usePathname();
+
+<View>
+
+</View>
     return(
         <View style={localStyles.navbar}>
-        <View style={localStyles.container}>
-            <AntDesign name="menu" size={30} style={localStyles.icon} color="black" onPress={onOpen}/>
-            <FontAwesome6 name="leaf" size={30} color="black" style={localStyles.icon}/>
-            <FontAwesome6 name="book-open" size={30} color="black" style={localStyles.icon}/>
-            <FontAwesome6 name="calendar-days" size={30} color="black" style={localStyles.icon}/>
-            <FontAwesome6 name="child-reaching" size={30} color="black" style={localStyles.icon}/>
-        </View>
-        <View>
-            <FontAwesome6 name='arrow-left' size={40} color="black" style={localStyles.backButton} onPress={()=>Alert.alert('back button title','back button pressed!')}/>
-        </View>
-    </View>)
+            <View style={localStyles.container}>
+                <AntDesign name="menu" size={30} style={localStyles.icon} color="black" onPress={onOpen}/>
+                <FontAwesome6 name="leaf" size={30} color="black" style={localStyles.icon}/>
+                <FontAwesome6 name="book-open" size={30} color="black" style={localStyles.icon}/>
+                <FontAwesome6 name="calendar-days" size={30} color="black" style={localStyles.icon}/>
+                <FontAwesome6 name="child-reaching" size={30} color="black" style={localStyles.icon}/>
+            </View>
+            <View>
+                {pathname !== '/screens/landing' && (
+                    <FontAwesome6 name="arrow-left" size={40} color="black" style={localStyles.backButton} onPress={router.back}/>)
+                }
+            </View>
+         </View>
+    );
 }
 
 const localStyles = StyleSheet.create({
@@ -44,7 +52,6 @@ const localStyles = StyleSheet.create({
         height: 50
     },
     backButton:{
-        backgroundColor: 'red',
         width: 50,
         paddingLeft: 18
     }
