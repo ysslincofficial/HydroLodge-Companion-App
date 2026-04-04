@@ -22,7 +22,7 @@ Ody-ody-ody-ody-ody-ody-ody`
                <Text style={[styles.subtitle]}>'Search term goes here'</Text>
             <ScrollView>
             <View style={{paddingTop: 20, paddingBottom: 150, flex: 1, justifyContent: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: 10}}>
-                <ArticlePreviewCard title="example article" bodyText={bodyText}/>
+                <ArticlePreviewCard title="click this article!" bodyText={bodyText} onPress={()=>router.navigate('/screens/articles/article')}/>
                 <ArticlePreviewCard title="example article2" bodyText={bodyText}/>
                  <ArticlePreviewCard title="example article3" bodyText={bodyText}/>
                   <ArticlePreviewCard title="example article4" bodyText={bodyText}/>
