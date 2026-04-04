@@ -18,6 +18,9 @@ export default function NavBarClosed({onOpen}){
             <FontAwesome6 name="calendar-days" size={30} color="black" style={localStyles.icon}/>
             <FontAwesome6 name="child-reaching" size={30} color="black" style={localStyles.icon}/>
         </View>
+        <View>
+            <FontAwesome6 name='arrow-left' size={40} color="black" style={localStyles.backButton} onPress={()=>Alert.alert('back button title','back button pressed!')}/>
+        </View>
     </View>)
 }
 
@@ -39,5 +42,10 @@ const localStyles = StyleSheet.create({
     },
     icon:{
         height: 50
+    },
+    backButton:{
+        backgroundColor: 'red',
+        width: 50,
+        paddingLeft: 18
     }
 });
