@@ -19,7 +19,9 @@ export default StyleSheet.create({
     },
     subtitle:{
         fontSize: 20,
-        fontFamily: 'sans-serif'
+        fontFamily: 'sans-serif',
+        textAlign: 'center',
+        fontStyle: 'italic'
     },
     button: {
         borderRadius: 10,
@@ -50,6 +52,12 @@ export default StyleSheet.create({
         marginBottom: 16, 
         backgroundColor: '#fff',
         width: 350
-  },
+    },
+      fieldNames:{
+            textAlign:'left', 
+            width:'100%', 
+            paddingLeft:'30', 
+            fontWeight: 'bold'
+        }
 
 });

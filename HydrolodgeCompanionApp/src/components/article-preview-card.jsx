@@ -17,6 +17,7 @@ const localStyles = StyleSheet.create({
   button: {
     paddingVertical: 10,
     paddingHorizontal: 10,
+    height: 275,
     width: 350,
     alignItems: 'center'
   },
