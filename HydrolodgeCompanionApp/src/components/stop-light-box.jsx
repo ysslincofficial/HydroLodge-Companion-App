@@ -6,7 +6,7 @@ export default function StopLightBox({ text, ranking }) {
     let customBorder = 'black';
 
     if (ranking == 1) customBorder = 'green';
-    else if (ranking == 2) customBorder = 'yellow';
+    else if (ranking == 2) customBorder = '#FFBF00';
     else if (ranking == 3) customBorder = 'red';
 
     return (

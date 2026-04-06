@@ -19,11 +19,12 @@ export default function ButtonFullWithIcon({ text, iconName, onPress }) {
 // when using global and local styles syntax is style = [styles.button, localStyle.button] (2nd style will override conflicts)
 const localStyles = StyleSheet.create({
   button: {
-    width: 400,
+    width: 380,
     height: 60,
     flexDirection: 'row',
     justifyContent: 'flex-start',
-    alignItems: 'center'
+    alignItems: 'center',
+    margin: 5
   },
   buttonText:{
     flex: 1,
