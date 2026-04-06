@@ -14,9 +14,10 @@ export default function SearchButton({onPress}) {
 
 const localStyles = StyleSheet.create({
   button: {
-    paddingVertical: 5,
+    paddingVertical: 10,
     paddingHorizontal: 1,
     elevation: 1,
-    width: 70
+    width: 70,
+    height: 50
   },
 });
