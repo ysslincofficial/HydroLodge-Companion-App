@@ -7,7 +7,7 @@ export default function Registration() {
             <View style={{marginTop: 100}}>
                 <Text style={{textAlign: "center"}}>Registration</Text>
                 <Button title='Back' onPress={router.back}/>
-                <Button title='Registration' onPress={() => router.navigate('/screens/registration')}/>
+                <Button title='Landing' onPress={() => router.navigate('/screens/landing')}/>
             </View>
         ) 
 }

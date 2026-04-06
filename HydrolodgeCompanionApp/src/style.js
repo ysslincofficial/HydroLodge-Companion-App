@@ -19,7 +19,9 @@ export default StyleSheet.create({
     },
     subtitle:{
         fontSize: 20,
-        fontFamily: 'sans-serif'
+        fontFamily: 'sans-serif',
+        textAlign: 'center',
+        fontStyle: 'italic'
     },
     button: {
         borderRadius: 10,

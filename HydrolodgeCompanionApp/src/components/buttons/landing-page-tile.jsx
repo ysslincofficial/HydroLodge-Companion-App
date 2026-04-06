@@ -8,8 +8,6 @@ export default function LandingPageTile({ text, iconName, onPress }) {
     <TouchableOpacity onPress={onPress}>
       <View style={[styles.button,localStyles.button]}>
           <FontAwesome6 name={iconName} size={85} color="black" style={localStyles.icon}/>
-           
-        {/* <Image style={localStyles.icon}   source={require('../../../assets/images/react-logo.png')}/> */}
         <Text style={styles.buttonText}>{text}</Text>
       </View>
     </TouchableOpacity>
