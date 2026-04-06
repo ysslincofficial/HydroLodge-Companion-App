@@ -9,5 +9,5 @@ export default function Login() {
             <Button title='Registration' onPress={() => router.navigate('/screens/registration')}/>
             <Button title='Landing' onPress={() => router.navigate('/screens/landing')}/>
         </View>
-    ) 
+    )
 }
