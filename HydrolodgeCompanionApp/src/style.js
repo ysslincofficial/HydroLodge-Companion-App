@@ -18,7 +18,7 @@ export default StyleSheet.create({
         fontWeight: 'bold'
     },
     subtitle:{
-        fontSize: 20,
+        fontSize: 18,
         fontFamily: 'sans-serif',
         textAlign: 'center',
         fontStyle: 'italic'
