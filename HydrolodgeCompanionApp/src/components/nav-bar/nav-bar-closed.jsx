@@ -42,7 +42,8 @@ const localStyles = StyleSheet.create({
         backgroundColor: '#EDEEEC', 
         height: 60,
         width: 400,
-        borderRadius: 10
+        borderRadius: 10,
+        zIndex: 1
     },
     container:{
         flex: 1,

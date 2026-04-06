@@ -34,11 +34,16 @@ export default function NavBarOpen({onClose}){
 }
 
 const localStyles = StyleSheet.create({
-    navbarOpen:{
-        backgroundColor: '#EDEEEC', 
+    navbarOpen: {
+        position: 'absolute',
+        backgroundColor: '#EDEEEC',
         height: 640,
-        width: 400,
-        borderRadius: 10
+        width: '100%',
+        borderRadius: 10,
+        top: 20,
+        left: 0,
+        right: 0,
+        zIndex: 10
     },
     container:{
         height: 400,
