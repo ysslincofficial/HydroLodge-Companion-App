@@ -5,7 +5,7 @@ import styles from '../../style';
 export default function AddButton({onPress }) {
   return (
     <TouchableOpacity onPress={onPress}>
-      <View style={[styles.button,localStyles.button]}>
+      <View style={[styles.button, localStyles.button]}>
         <Text style={localStyles.buttonText}>+</Text>
       </View>
     </TouchableOpacity>
@@ -19,7 +19,8 @@ const localStyles = StyleSheet.create({
     paddingVertical: 1,
     paddingHorizontal: 15,
     backgroundColor: 'white',
-    width: 400
+    width: 380,
+    margin: 5,
   },
   buttonText: {
     color: '#252525',

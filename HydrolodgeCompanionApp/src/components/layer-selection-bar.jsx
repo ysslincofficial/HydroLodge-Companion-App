@@ -2,12 +2,14 @@ import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import { useState } from 'react';
 import styles from '../style';
 
-const stages = ['Top', 'Middle', 'Bottom'];
+
 
 //TODO: do we want 'Tap' for level or should it be a true slider bar? (alot more complex)
 //TODO: clean up code so its easier to read/fix instead of straight from chatGPT
 
 export default function LayerSelectionBar({ initialStage = 0, onChange }) {
+  const stages = ['Top', 'Middle', 'Bottom'];
+  
   const [currentIndex, setCurrentIndex] = useState(
     typeof initialStage === 'number'
       ? initialStage
