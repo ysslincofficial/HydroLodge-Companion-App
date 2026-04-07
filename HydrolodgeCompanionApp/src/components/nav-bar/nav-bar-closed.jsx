@@ -7,7 +7,7 @@ import AntDesign from '@expo/vector-icons/AntDesign';
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import { usePathname, useRouter } from 'expo-router';
 
-export default function NavBarClosed({onOpen, backBool}){
+export default function NavBarClosed({onOpen}){
     const router = useRouter()
     const pathname = usePathname();
 
