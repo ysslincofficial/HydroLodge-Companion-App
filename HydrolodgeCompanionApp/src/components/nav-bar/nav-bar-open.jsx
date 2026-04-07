@@ -37,13 +37,13 @@ const localStyles = StyleSheet.create({
     navbarOpen: {
         position: 'absolute',
         backgroundColor: '#EDEEEC',
-        height: 640,
+        height: 650,
         width: '100%',
         borderRadius: 10,
-        top: 20,
+        top: 50,
         left: 0,
         right: 0,
-        zIndex: 10
+        zIndex: 10,
     },
     container:{
         height: 400,
