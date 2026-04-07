@@ -183,7 +183,7 @@ export default function UnitPlantsSensorData() {
     return (
         <SafeAreaView style={{flex:1}}>
             <NavBar />
-            <ScrollView contentContainerStyle={{alignItems:'center'}}>
+            <ScrollView contentContainerStyle={{alignItems:'center', marginTop: '100'}}>
                 <Text style ={[style.headerDefault]}>{lodgeName}</Text>
                 <LayerSelectionBar onChange={onLayerChange} style={localStyles.layerSelectionBar}/>
                 {/* the flatlist will likely have scrolling disabled, see https://www.w3tutorials.net/blog/error-virtualizedlists-should-never-be-nested-inside-plain-scrollviews-with-the-same-orientation/*/}

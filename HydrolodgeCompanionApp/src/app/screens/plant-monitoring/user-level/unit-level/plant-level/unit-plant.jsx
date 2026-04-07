@@ -31,14 +31,14 @@ export default function UnitPlant() {
     return (
         <SafeAreaView style={{flex:1, alignItems: 'center'}}>
             <NavBar />
-            <View style={{flex:1, alignItems: 'flex-start'}}>
+            <View style={{flex:1, alignItems: 'flex-start', marginTop: 100}}>
                 <View style={{flex:1, alignItems: 'center', alignSelf: 'center'}}>
                     <Text style={[style.headerDefault]}>{lodgeName}</Text>
                     <Text style={[style.headerDefault]}>{plantName}</Text>
                     <Text style={[style.bodyText]}>Plant Description</Text>
                 </View>
             </View>
-            <View style={[{flex:1, alignItems: 'center'}, localStyles.growthProgressSection]}>
+            <View style={[{alignItems: 'center'}, localStyles.growthProgressSection]}>
                 <Text style={[style.headerDefault]}>Growth Progress</Text>
                 <ProgressBar stage={growthStage.number} />
                 <View style={{flex: 1, flexDirection:"row", width: 300}}>
@@ -72,7 +72,8 @@ const localStyles = StyleSheet.create({
         width: 350,
         padding: 25,
         borderRadius: 10,
-        flex: 1
+        height: '50%'
+        // flex: 1
     },
     growthProgressSectionText: {
         fontSize: 22,
