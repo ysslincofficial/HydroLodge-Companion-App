@@ -9,7 +9,7 @@ export default function Landing() {
     const router = useRouter()
     return (
         <SafeAreaView>
-           <NavBar backBool="True"/>
+           <NavBar/>
             <Text style={[style.headerDefault,{marginTop: 100}]}>Your Sweet Spot Life: {"\n"}Hydrolodge App</Text>
             <View style={{paddingTop: 130, flex: 1, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 20}}>
                 <LandingPageTile text='Articles' iconName={"book-open"} onPress={() => router.navigate('/screens/articles/articles-home')}/>

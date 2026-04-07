@@ -45,7 +45,7 @@ export default function LoginPage() {
 
         <Text style={styles.fieldNames}>Password:</Text>
         <PasswordTextInput value={password} onChange={(e) => setPassword(e.target.value)}/>
-        <ButtonHalfWidth text="LOG IN" onPress={logIn}/>
+        <ButtonHalfWidth text="LOG IN" onPress={() => router.navigate('/screens/landing')}/>
 
     
     <View style={{flexDirection: 'row', alignItems: 'center', gap: 150, backgroundColor: '#F7F5F3',paddingTop: 60, padding: 10}}>

@@ -3,22 +3,33 @@ import {View, StyleSheet, Alert} from 'react-native';
 import AntDesign from '@expo/vector-icons/AntDesign';
 import ButtonFullWithIcon from '../buttons/button-full-width-with-icon';
 import { usePathname, useRouter } from 'expo-router';
+import { useState } from 'react';
 
 
 export default function NavBarOpen({onClose}){
     const router = useRouter()
     const pathname = usePathname()
-    
+
     function logOut() {
         // TODO: delete stored user ID 
         router.navigate('/screens/login')
     }
+    const handleHomePress = () => {
+        if (pathname === '/screens/landing') {
+            onClose();
+        } else {
+            router.navigate('/screens/landing');
+        }
+    };
+    
 
     return(
         <View style={localStyles.navbarOpen}>
             <AntDesign name="menu" size={30} style={localStyles.menuButton} color="black" onPress={onClose}/>
             <View style={localStyles.container}>
-                <ButtonFullWithIcon text="Home" onPress={() => {router.navigate('/screens/landing')}} iconName="house"/>
+            
+                       <ButtonFullWithIcon text="Home" onPress={handleHomePress} iconName="house"/>
+                
                 <ButtonFullWithIcon text="Lodges" onPress={() => {router.navigate('/screens/plant-monitoring/user-level/user-units')}} iconName="leaf"/>
                 <ButtonFullWithIcon text="Education" onPress={() => {router.navigate('/screens/articles/articles-home')}} iconName="book-open"/>
                 <ButtonFullWithIcon text="Upcoming Events Calendar" onPress={() => {router.navigate('/screens/events')}} iconName="calendar-days"/>
