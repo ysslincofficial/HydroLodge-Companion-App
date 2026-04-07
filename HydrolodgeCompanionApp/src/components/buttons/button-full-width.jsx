@@ -17,6 +17,7 @@ export default function ButtonFull({ text, onPress }) {
 const localStyles = StyleSheet.create({
   button: {
     width: 400,
+    height: 50
   },
 
 });
