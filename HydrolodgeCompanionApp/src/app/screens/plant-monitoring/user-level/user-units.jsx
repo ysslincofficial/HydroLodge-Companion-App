@@ -12,7 +12,7 @@ export default function UserUnits() {
         <SafeAreaView>
             <NavBar/>
             <Text style={[style.headerDefault,{textAlign: "center", marginTop: 100}]}>User Units</Text>
-            <View style={{marginTop: 50, flexDirection: 'column',justifyContent: 'flex-start', gap: 10, height: 500}}>
+            <View style={{marginTop: 50, flexDirection: 'column',justifyContent: 'flex-start', gap: 10, height: 500, alignItems:'center'}}>
                 <ButtonFull text="Lodge 1" onPress={() => router.navigate('/screens/plant-monitoring/user-level/unit-level/unit-plants-sensor-data')}/>
                 <ButtonFull text="Lodge 2" onPress={() => router.navigate('/screens/plant-monitoring/user-level/unit-level/unit-plants-sensor-data')}/>
                 <ButtonFull text="Lodge 3" onPress={() => router.navigate('/screens/plant-monitoring/user-level/unit-level/unit-plants-sensor-data')}/>

@@ -16,7 +16,7 @@ export default function ArticlesHome() {
             <Text style={styles.headerDefault}>Education Articles</Text>
             <SearchBarTextInput/>
             </View>
-        <View style={{marginTop: 80, height: '50%', justifyContent: 'space-between'}}>
+        <View style={{marginTop: 80, height: '50%', justifyContent: 'space-between', alignItems: 'center'}}>
             <ButtonFull text={"Plant Care & Growing Basics" }onPress={() => router.navigate('/screens/articles/article-list')}/>
             <ButtonFull text={"Cultural Food Days"}onPress={() => router.navigate('/screens/articles/article-list')}/>
             <ButtonFull text={"Dietitian Support"}onPress={() => router.navigate('/screens/articles/article-list')}/>
@@ -24,8 +24,6 @@ export default function ArticlesHome() {
             <ButtonFull text={"Cooking Classes"}onPress={() => router.navigate('/screens/articles/article-list')}/>
         </View>
          <NavBar/> 
-        </SafeAreaView>
-       
-        
+        </SafeAreaView>      
     ) 
 }

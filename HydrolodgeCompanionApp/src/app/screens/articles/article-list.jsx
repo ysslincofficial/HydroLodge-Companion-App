@@ -16,7 +16,7 @@ Ody-ody-ody-ody-ody-ody-ody`
     return (
         <SafeAreaView>
             <NavBar/>
-               <Text style={[styles.headerDefault,{marginTop: 40}]}>List of Articles For</Text>
+               <Text style={[styles.headerDefault,{marginTop: 100}]}>List of Articles For</Text>
                <Text style={[styles.subtitle]}>'Hydroponics'</Text>
             <ScrollView>
             <View style={{paddingTop: 20, paddingBottom: 150, flex: 1, justifyContent: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: 10}}>

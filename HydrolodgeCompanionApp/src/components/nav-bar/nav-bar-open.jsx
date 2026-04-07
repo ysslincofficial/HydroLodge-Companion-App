@@ -48,6 +48,7 @@ const localStyles = StyleSheet.create({
     container:{
         height: 400,
         flexDirection: 'column',
+        alignItems: 'center',
         justifyContent: 'space-between',
         gap: 7
     },
@@ -59,6 +60,7 @@ const localStyles = StyleSheet.create({
         paddingTop: 15
     },
     logOut:{
-        paddingTop: 100
+        paddingTop: 100,
+        alignItems: 'center'
     }
 })

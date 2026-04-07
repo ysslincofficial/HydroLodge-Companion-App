@@ -10,8 +10,8 @@ export default function Landing() {
     return (
         <SafeAreaView>
            <NavBar backBool="True"/>
-            <Text style={[style.headerDefault,{marginTop: 100}]}>Landing Page</Text>
-            <View style={{paddingTop: 175, flex: 1, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 20}}>
+            <Text style={[style.headerDefault,{marginTop: 100}]}>Your Sweet Spot Life: {"\n"}Hydrolodge App</Text>
+            <View style={{paddingTop: 130, flex: 1, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 20}}>
                 <LandingPageTile text='Articles' iconName={"book-open"} onPress={() => router.navigate('/screens/articles/articles-home')}/>
                 <LandingPageTile text='Plant Monitoring' iconName={"leaf"} onPress={() => router.navigate('/screens/plant-monitoring/user-level/user-units')}/>
                 <LandingPageTile text='Kids Corner' iconName={"child-reaching"}onPress={() => router.navigate('/screens/kids-corner')}/>

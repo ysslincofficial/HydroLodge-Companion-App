@@ -11,9 +11,7 @@ export default function Events() {
             <View style={{marginTop: 100}}>
             <Text style={styles.headerDefault}>Events</Text>
             <Text style={{textAlign:'center'}}>Here's a preview of the events page</Text>
-            <Image style={{marginLeft: 5,borderWidth: 2, borderColor: 'black', padding: 20, width: 400, height: 600, resizeMode: 'center',marginBottom: 20}}source={require('../../../assets/images/events_overview.png')}/>
-            <Button title='Back' onPress={router.back}/>
-               
+            <Image style={{marginLeft: 5,borderWidth: 2, borderColor: 'black', padding: 20, width: 400, height: 600, resizeMode: 'center',marginBottom: 20}}source={require('../../../assets/images/events_overview.png')}/>               
         </View>
         
        
