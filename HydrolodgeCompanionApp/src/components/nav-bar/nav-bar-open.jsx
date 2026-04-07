@@ -30,14 +30,14 @@ export default function NavBarOpen({onClose}){
             
                        <ButtonFullWithIcon text="Home" onPress={handleHomePress} iconName="house"/>
                 
-                <ButtonFullWithIcon text="Lodges" onPress={() => {router.navigate('/screens/plant-monitoring/user-level/user-units')}} iconName="leaf"/>
-                <ButtonFullWithIcon text="Education" onPress={() => {router.navigate('/screens/articles/articles-home')}} iconName="book-open"/>
-                <ButtonFullWithIcon text="Upcoming Events Calendar" onPress={() => {router.navigate('/screens/events')}} iconName="calendar-days"/>
-                <ButtonFullWithIcon text="Kidz Corner" onPress={() => {router.navigate('/screens/kids-corner')}} iconName="child-reaching"/>
-                <ButtonFullWithIcon text="Account Information" onPress={() => {router.navigate('/screens/account/account-information')}} iconName="circle-info"/>
+                <ButtonFullWithIcon text="Lodges" onPress={() => {router.navigate('/screens/plant-monitoring/user-level/user-units');onClose();}} iconName="leaf"/>
+                <ButtonFullWithIcon text="Education" onPress={() => {router.navigate('/screens/articles/articles-home');onClose();}} iconName="book-open"/>
+                <ButtonFullWithIcon text="Upcoming Events Calendar" onPress={() => {router.navigate('/screens/events');onClose();}} iconName="calendar-days"/>
+                <ButtonFullWithIcon text="Kidz Corner" onPress={() => {router.navigate('/screens/kids-corner');onClose();}} iconName="child-reaching"/>
+                <ButtonFullWithIcon text="Account Information" onPress={() => {router.navigate('/screens/account/account-information');onClose();}} iconName="circle-info"/>
             </View>
             <View style={localStyles.logOut}>
-                <ButtonFullWithIcon text="Logout" onPress={logOut} iconName="door-open" style={localStyles.logOut}/>
+                <ButtonFullWithIcon text="Logout" onPress={() => {router.navigate('/screens/account/login-page');onClose();}} iconName="door-open" style={localStyles.logOut}/>
             </View>
        
         </View>
