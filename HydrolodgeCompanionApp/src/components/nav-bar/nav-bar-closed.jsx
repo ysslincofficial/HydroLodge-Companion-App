@@ -43,7 +43,9 @@ const localStyles = StyleSheet.create({
         height: 60,
         width: 400,
         borderRadius: 10,
-        zIndex: 1
+        zIndex: 1,
+        position: 'absolute',
+        top: 50
     },
     container:{
         flex: 1,

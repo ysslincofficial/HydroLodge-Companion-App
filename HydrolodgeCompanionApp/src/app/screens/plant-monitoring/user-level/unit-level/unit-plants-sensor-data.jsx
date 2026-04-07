@@ -208,6 +208,7 @@ export default function UnitPlantsSensorData() {
                     <SensorDataItem text="Humidity" sensorData="50%" sensorReading="Moderate" ranking={2} />
                 </View>
             </ScrollView>
+                <NavBar />
         </SafeAreaView>
     )
 }
