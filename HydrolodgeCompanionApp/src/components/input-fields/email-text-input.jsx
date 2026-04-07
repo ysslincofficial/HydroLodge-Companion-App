@@ -15,7 +15,7 @@ return(<><TextInput
     placeholder="Enter your email"
     value={email}
     onChangeText={setEmail} // Update password state on change
-/><Text style={styles.errorMessage}>Error Message Goes Here.</Text></>)
+/></>)
 }
 
 const localStyles = StyleSheet.create({

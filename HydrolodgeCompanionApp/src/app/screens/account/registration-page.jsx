@@ -3,13 +3,13 @@
 import { useState } from 'react';
 // Import core UI components and utilities from react-native
 import {  View, Text, TextInput, StyleSheet, ScrollView} from 'react-native';
-import ButtonDefault from '../components/buttons/button-default';
-import PasswordTextInput from '../components/input-fields/password-text-input';
-import EmailTextInput from "../components/input-fields/email-text-input";
-import ButtonQuarterWidth from "../components/buttons/button-quarter-width";
-import ConfirmPasswordTextInput from '../components/input-fields/confirm-password-text-input';
-import GenericTextInput from '../components/input-fields/generic-text-input';
-import styles from '../style'
+import ButtonDefault from '@/src/components/buttons/button-default';
+import PasswordTextInput from '@/src/components/input-fields/password-text-input';
+import EmailTextInput from '@/src/components/input-fields/email-text-input';
+import ButtonQuarterWidth from '@/src/components/buttons/button-quarter-width';
+import ConfirmPasswordTextInput from '@/src/components/input-fields/confirm-password-text-input';
+import GenericTextInput from '@/src/components/input-fields/generic-text-input';
+import styles from '../../../style'
 
 // Function to evaluate password strength
 const getPasswordStrength = (password) => {

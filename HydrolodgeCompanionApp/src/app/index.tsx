@@ -8,6 +8,6 @@ export default function Index() {
   if (loggedIn) {
     return <Redirect href='/screens/landing'/>  
   } else {
-    return <Redirect href="/screens/login" />
+    return <Redirect href="/screens/account/login-page" />
   }
 }
