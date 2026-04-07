@@ -2,7 +2,7 @@
 import { StyleSheet, TouchableOpacity, Text, View } from 'react-native';
 import styles from '../../style';
 
-export default function ButtonDefault({ text, onPress }) {
+export default function DeleteButton({ text, onPress }) {
   return (
     <TouchableOpacity onPress={onPress}>
       <View style={[styles.button,localStyles.button]}>

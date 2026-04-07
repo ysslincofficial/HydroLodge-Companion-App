@@ -37,17 +37,18 @@ const localStyles = StyleSheet.create({
   button: {
     paddingVertical: 5,
     paddingHorizontal: 15,
-    width: 250,
+    margin: 10,
+    width: 300,
+    maxHeight: 45,
     backgroundColor: '#252525',
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
-
   },
   stage:{
     paddingTop: 10,
     paddingBottom: 10,
-    width: 50,
+    width: 60,
     marginTop: -8,
     marginBottom: -8
   },
