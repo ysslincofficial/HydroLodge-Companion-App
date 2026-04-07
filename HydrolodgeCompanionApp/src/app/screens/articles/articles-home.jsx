@@ -10,9 +10,9 @@ export default function ArticlesHome() {
     const router = useRouter()
     return (
         <SafeAreaView>
-            <NavBar/> 
+           
             {/* Search bar is not currently active */}
-        <View style={{marginTop:50}}>
+        <View style={{marginTop: 100}}>
             <Text style={styles.headerDefault}>Education Articles</Text>
             <SearchBarTextInput/>
             </View>
@@ -23,6 +23,7 @@ export default function ArticlesHome() {
             <ButtonFull text={"Meal Planning Sessions"}onPress={() => router.navigate('/screens/articles/article-list')}/>
             <ButtonFull text={"Cooking Classes"}onPress={() => router.navigate('/screens/articles/article-list')}/>
         </View>
+         <NavBar/> 
         </SafeAreaView>
        
         
