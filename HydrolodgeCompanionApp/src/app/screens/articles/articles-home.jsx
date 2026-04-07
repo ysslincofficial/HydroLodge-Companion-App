@@ -14,7 +14,7 @@ export default function ArticlesHome() {
             {/* Search bar is not currently active */}
         <View style={{marginTop: 100}}>
             <Text style={styles.headerDefault}>Education Articles</Text>
-            <SearchBarTextInput/>
+            <SearchBarTextInput searchItem="Articles"/>
             </View>
         <View style={{marginTop: 80, height: '50%', justifyContent: 'space-between', alignItems: 'center'}}>
             <ButtonFull text={"Plant Care & Growing Basics" }onPress={() => router.navigate('/screens/articles/article-list')}/>

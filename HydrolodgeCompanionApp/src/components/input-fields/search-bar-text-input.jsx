@@ -4,8 +4,10 @@ import SearchButton from '../buttons/search-button';
 import styles from '../../style'
 
 
-export default function SearchBarTextInput(){
+export default function SearchBarTextInput({searchItem}){
 const [inputValue, setInputValue] = useState('');
+
+const searchPlaceholder = "Search " + searchItem + " Here"
 
 /* Password input field */
 return(
@@ -13,7 +15,7 @@ return(
   <TextInput
     style={[localStyles.input]}
     inputMode='text'
-    placeholder="Search Articles Here"
+    placeholder={searchPlaceholder}
     value={inputValue}
 /><SearchButton onPress={setInputValue}/></View>)
 }
@@ -26,12 +28,10 @@ const localStyles = StyleSheet.create({
         padding: 12, 
         fontSize: 16, 
         borderRadius: 8,
-        borderColor: '#ddd',
-        marginBottom: 16, 
+        borderColor: '#ddd', 
         backgroundColor: '#fff'
   },
   container:{
-    flex: 1,
     padding: 5,
     gap: 5,
     justifyContent: 'space-around',
