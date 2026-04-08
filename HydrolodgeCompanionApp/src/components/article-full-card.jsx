@@ -32,9 +32,8 @@ const localStyles = StyleSheet.create({
     paddingHorizontal: 10,
     width: 350,
     alignItems: 'center',
-    marginTop: 15,
-    // backgroundColor: '#EDEEEC'
     backgroundColor: '#dadada',
+    borderWidth: 0
   },
    icon:{
     resizeMode: 'center'
