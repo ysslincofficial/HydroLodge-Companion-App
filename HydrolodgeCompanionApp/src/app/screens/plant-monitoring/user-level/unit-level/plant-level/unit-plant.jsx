@@ -68,7 +68,8 @@ export default function UnitPlant() {
 
 const localStyles = StyleSheet.create({
     growthProgressSection : {
-        backgroundColor: '#EDEEEC',
+        // backgroundColor: '#EDEEEC',
+        backgroundColor: '#dadada',
         width: 350,
         padding: 25,
         borderRadius: 10,

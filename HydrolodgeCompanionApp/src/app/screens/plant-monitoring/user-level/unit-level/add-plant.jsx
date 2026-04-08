@@ -44,24 +44,10 @@ export default function AddPlant() {
                 <FlatList 
                     data={plantList}
                     renderItem={({item}) => <ButtonFull text={item.name} onPress={router.back} />}
-                    contentContainerStyle={{gap: 10}}
+                    contentContainerStyle={{gap: 10, backgroundColor: '#dadada', padding: 10, borderRadius: 10}}
+                    //TODO: need padding but its shifting the buttons to the right
                 />
             </View>
-            {/* Decided the add/cancel buttons should be excluded simply due to having to implement "checkbox" like buttons */}
-            {/* <View style={{flex:1, width: '100%'}}> 
-                <View style={{flex:1, flexDirection: 'row', alignContent: 'space-between'}}>
-                    <View style={{flex:1}}>
-                        <View style={{alignSelf: 'center'}}>
-                            <ButtonQuarterWidth text="Cancel"/>
-                        </View>
-                    </View>
-                    <View style={{flex:1}}>
-                        <View style={{alignSelf: 'center'}}>
-                            <ButtonQuarterWidth text="Add"/>
-                        </View>
-                    </View>
-                </View>
-            </View> */}
         </SafeAreaView>
     )
 }

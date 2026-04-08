@@ -21,7 +21,7 @@ const localStyles = StyleSheet.create({
     paddingHorizontal: 10,
     width: 350,
     alignItems: 'center',
-    backgroundColor: '#EDEEEC',
+    backgroundColor: '#dadada',
     flex: 1,
     flexDirection: 'row',
     marginTop: 10,
