@@ -10,8 +10,10 @@ import { Background } from '@react-navigation/elements'
 import { useState, useEffect } from 'react'
 import AddButton from '@/src/components/buttons/add-button'
 import SensorDataItem from '@/src/components/sensor-data-item'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 export default function UnitPlantsSensorData() {
+    const insets = useSafeAreaInsets()
     /**
      * Seed data for lodge name
      */
@@ -19,28 +21,40 @@ export default function UnitPlantsSensorData() {
     /**
      * Seed data for demo purposes
      */
-    const sensorDataSeed = {
-        waterLevel: {
+    const sensorDataSeed = [
+        {
+            metricName: "Water Level",
             sensorReading: "Moderate",
-            sensorData: 50
+            sensorData: "50",
+            ranking: 2
         },
-        temperature: {
+        {
+             metricName: "Temperature",
             sensorReading: "Good",
-            sensorData: 50
+            sensorData: "23°C",
+            ranking: 1
         },
-        humidity: {
+        {
+             metricName: "Humidity",
             sensorReading: "Moderate",
-            sensorData: 50
+            sensorData: "50%",
+            ranking: 2
         },
-        phLevel: {
+        {
+             metricName: "ph Level",
             sensorReading: "Good",
-            sensorData: 6.2
+            sensorData: "6.2",
+            ranking: 1
         },
-        soilMoisture: {
-            sensorReading: "Good",
-            sensorData: 6
+        {
+            metricName: "Saturation",
+            sensorReading: "Very Dry",
+            sensorData: "30",
+            ranking: 3
         }
-    }
+    ]
+
+    // text={item.metricName} sensorReading={item.sensorReading} sensorData={item.sensorData} ranking={item.ranking}
     /**
      * Seed data for demo purposes
      */
@@ -181,10 +195,10 @@ export default function UnitPlantsSensorData() {
     }
 
     return (
-        <SafeAreaView style={{flex:1}}>
+        <SafeAreaView>
             <NavBar />
-            <ScrollView contentContainerStyle={{alignItems:'center', marginTop: '100'}}>
-                <Text style ={[style.headerDefault]}>{lodgeName}</Text>
+            <ScrollView contentContainerStyle={{alignItems:'center', paddingTop: insets.top, paddingBottom: insets.bottom}}>
+                <Text style ={[style.headerDefault,{marginTop: 50}]}>{lodgeName}</Text>
                 <LayerSelectionBar onChange={onLayerChange} style={localStyles.layerSelectionBar}/>
                 {/* the flatlist will likely have scrolling disabled, see https://www.w3tutorials.net/blog/error-virtualizedlists-should-never-be-nested-inside-plain-scrollviews-with-the-same-orientation/*/}
                 <FlatList 
@@ -199,14 +213,15 @@ export default function UnitPlantsSensorData() {
                         : undefined} 
                     style={localStyles.plantList}
                 />
-                <View style={localStyles.sensorDataArea}>
-                    {/* TODO: add warning section here */}
-                    <SensorDataItem text="Water Level" sensorData="50%" sensorReading="Moderate" ranking={2} />
-                    <SensorDataItem text="pH Level" sensorData="6" sensorReading="Good" ranking={1} />
-                    <SensorDataItem text="Saturation" sensorData="30" sensorReading="Very Dry" ranking={3} />
-                    <SensorDataItem text="Air Temp" sensorData="21°C" sensorReading="Good" ranking={1} />
-                    <SensorDataItem text="Humidity" sensorData="50%" sensorReading="Moderate" ranking={2} />
-                </View>
+
+                {/* Sensor Data FlatList  */}
+                <FlatList 
+                    data={sensorDataSeed}
+                    renderItem={({item}) => <SensorDataItem text={item.metricName} sensorReading={item.sensorReading} sensorData={item.sensorData} ranking={item.ranking}/>}
+                    // keyExtractor={item => item.sensorDataSeed} //what to put here
+                    scrollEnabled={false}
+                    style={localStyles.sensorDataArea}
+                />
             </ScrollView>
                 <NavBar />
         </SafeAreaView>

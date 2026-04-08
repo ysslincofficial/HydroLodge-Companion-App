@@ -22,8 +22,8 @@ export default function AddUnit() {
             <FontAwesome6 name="leaf" size={200} color="grey"/>
         </View>
         <View style={{marginTop: 100, flexDirection: 'row', justifyContent:'space-around'}}>
-            <CancelButton/>
-            <ButtonDefault text="ADD"/>
+            <CancelButton onPress={() => router.navigate('/screens/plant-monitoring/user-level/user-units')}/>
+            <ButtonDefault text="ADD" onPress={() => router.navigate('/screens/plant-monitoring/user-level/user-units')}/>
         </View>
 
         </View>

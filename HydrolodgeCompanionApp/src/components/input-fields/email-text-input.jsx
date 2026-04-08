@@ -13,8 +13,8 @@ return(<><TextInput
     style={styles.input}
     inputMode='email'
     placeholder="Enter your email"
-    value={email}
-    onChangeText={setEmail} // Update password state on change
+    // value={email}
+    // onChangeText={setEmail} // Update password state on change
 /></>)
 }
 
