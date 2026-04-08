@@ -7,6 +7,7 @@ import style from '@/src/style'
 import ProgressBar from '@/src/components/progress-bar'
 import DeleteButton from '@/src/components/buttons/delete-button'
 import { useEffect } from 'react'
+import DeletePlant from './delete-plant'
 
 export default function UnitPlant() {
     const router = useRouter()
@@ -59,7 +60,7 @@ export default function UnitPlant() {
             </View>
             <View style={{flex:1, alignItems: 'flex-end'}}>
                 <View style={localStyles.deleteButtonSection}>
-                    <DeleteButton text="DELETE PLANT" onPress={navigateToDeletePlantView}/>
+                    <DeleteButton text="DELETE PLANT" onPress={() => router.navigate('./delete-plant')}/>
                 </View>
             </View>
         </SafeAreaView>
