@@ -149,61 +149,47 @@ export default function RegistrationPage() {
       <Text style={styles.headerDefault}>ACCOUNT REGISTRATION</Text>
 
       <Text style={styles.fieldNames}>First Name:</Text>
-      <TextInput value={firstName} onChangeText={setFirstName} placeholder= "First Name" style={localStyles.input}/>
-            {invalidFirstName && firstName.length>0 && (<Text style = {[styles.errorMessage,{marginTop: -10, marginBottom: 10}]}>Invalid First Name</Text>)}
+        <TextInput value={firstName} onChangeText={setFirstName} placeholder= "First Name" style={localStyles.input}/>
+          {invalidFirstName && firstName.length>0 && (<Text style = {[styles.errorMessage,{marginTop: -10, marginBottom: 10}]}>Invalid First Name</Text>)}
 
       <Text style={styles.fieldNames}> Last Name:</Text>  
-      <TextInput value={lastName} onChangeText={setLastName} placeholder= "Last Name" style={localStyles.input}/>
-            {invalidLastName && lastName.length>0 && (<Text style = {[styles.errorMessage,{marginTop: -10, marginBottom: 10}]}>Invalid Last Name</Text>)}
+        <TextInput value={lastName} onChangeText={setLastName} placeholder= "Last Name" style={localStyles.input}/>
+          {invalidLastName && lastName.length>0 && (<Text style = {[styles.errorMessage,{marginTop: -10, marginBottom: 10}]}>Invalid Last Name</Text>)}
 
       <Text style={styles.fieldNames}> Email:</Text>
-      <TextInput value={email} onChangeText={setEmail} placeholder='Enter email Address' inputMode='EmailTextInput' style={localStyles.input}/>
-        {invalidEmail && (<Text style = {[styles.errorMessage,{marginTop: -10, marginBottom: 10}]}>Email address invalid</Text>)}
+        <TextInput value={email} onChangeText={setEmail} placeholder='Enter email Address' inputMode='EmailTextInput' style={localStyles.input}/>
+          {invalidEmail && (<Text style = {[styles.errorMessage,{marginTop: -10, marginBottom: 10}]}>Email address invalid</Text>)}
 
       <Text style={styles.fieldNames}> Password: </Text>
-      <TextInput style={styles.input} 
-        secureTextEntry // Hide input text
-        placeholder="Enter your password"
-        value={password}
-        onChangeText={setPassword} // Update password state on change
-      />
+        <TextInput style={styles.input} 
+          secureTextEntry // Hide input text
+          placeholder="Enter your password"
+          value={password}
+          onChangeText={setPassword} // Update password state on change
+        />
 
-      <Text 
-      style={styles.fieldNames}> Confirm Password:</Text>
-      <TextInput value={confirmPassword} onChangeText={setconfirmPassword} placeholder='Confirm Password' secureTextEntry style={localStyles.input} />
-      
-      {passwordsDoNotMatch && (<Text style = {[styles.errorMessage,{marginTop: -10, marginBottom: 10}]}>Confirmation Password Does Not Match Password</Text>)}
+      <Text style={styles.fieldNames}> Confirm Password:</Text>
+        <TextInput value={confirmPassword} onChangeText={setconfirmPassword} placeholder='Confirm Password' secureTextEntry style={localStyles.input} />
+          {passwordsDoNotMatch && (<Text style = {[styles.errorMessage,{marginTop: -10, marginBottom: 10}]}>Confirmation Password Does Not Match Password</Text>)}
 
       {/* Strength meter bar */}
-      <View style={[localStyles.strengthMeter,{
-            backgroundColor: getColor(), // Color based on strength
-            width: `${(score / 5) * 100}%`, // Width proportional to score
-          },
-        ]}
-      />
+      <View style={[localStyles.strengthMeter,{backgroundColor: getColor(), width: `${(score / 5) * 95}%`}]}/>
 
       {/* Strength label */}
-      {password!=="" && <Text style={[localStyles.label, { color: getColor() }]}>
-        Strength: {label}
-      </Text>}
+      {password!=="" && <Text style={[localStyles.label, { color: getColor() }]}> Strength: {label} </Text>}
 
 
       {/* Suggestions box */}
-      {invalidPwd && <View style={localStyles.suggestionBox} pointerEvents='none' >
-          <Text style={localStyles.suggestionTitle}>
-            Password Requirements:
-          </Text>
+      {invalidPwd && password.length>0 && <View style={localStyles.suggestionBox} pointerEvents='none' >
+          <Text style={localStyles.suggestionTitle}>Password Requirements:</Text>
           {/* List each suggestion */}
           {suggestions.map((s, index) => (
-            <Text key={index} style={localStyles.suggestionText}>
-              • {s}
-            </Text>
+            <Text key={index} style={localStyles.suggestionText}>• {s}</Text>
           ))}
         </View>}
       </View>
       <View style={[localStyles.registerContainer]}>
         {/* Register Button only enabled once password criteria met and passwords match */}
-        {/* TODO: also have this include other fields */}
       <ButtonDefault  text="REGISTER" onPress={() => router.navigate('/screens/account/login-page')} disabled={anyInvalid}/>
       </View>
     
