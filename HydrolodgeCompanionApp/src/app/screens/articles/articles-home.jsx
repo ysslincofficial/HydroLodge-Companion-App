@@ -14,23 +14,23 @@ export default function ArticlesHome() {
     const categories = [
         {
             categoryID: 1,
-            name: "Plant Care & Growing Basics"
+            categoryName: "Plant Care & Growing Basics"
         },
         {
             categoryID: 2,
-            name: "Cultural Food Days"
+            categoryName: "Cultural Food Days"
         },
          {
             categoryID: 3,
-            name: "Dietitian Support"
+            categoryName: "Dietitian Support"
         },
          {
             categoryID: 4,
-            name: "Meal Planning Sessions"
+            categoryName: "Meal Planning Sessions"
         },
          {
             categoryID: 5,
-            name: "Cooking Classes"
+            categoryName: "Cooking Classes"
         }
     ]
 
@@ -38,12 +38,13 @@ export default function ArticlesHome() {
      * Callback for navigation to avoid rendering bug
      * @param {*} id 
      */
-    const navigateToArticlePreview = (id) => {
+    const navigateToArticlePreview = (id,categoryName) => {
         router.navigate({
             pathname: '/screens/articles/article-list',
             params: {
-                // lodgeName: lodgeName,
+                
                 categoryID: id,
+                categoryName: categoryName,
                 // plantName: currentList[id - 1].PlantName
             }
         }) // pass id for use in effect
@@ -61,7 +62,7 @@ export default function ArticlesHome() {
         <View style={localStyles.categoryStyle}>
             <FlatList 
                 data={categories}
-                renderItem={({item}) => <ButtonFull text={item.name}  onPress={() => {navigateToArticlePreview(item.categoryID)}}/>}
+                renderItem={({item}) => <ButtonFull text={item.categoryName}  onPress={() => {navigateToArticlePreview(item.categoryID,item.categoryName)}}/>}
                 keyExtractor={item => item.categoryID} //what to put here
                 scrollEnabled={false}
             />
