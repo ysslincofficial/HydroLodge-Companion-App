@@ -33,7 +33,8 @@ const localStyles = StyleSheet.create({
     width: 350,
     alignItems: 'center',
     marginTop: 15,
-    backgroundColor: '#EDEEEC'
+    // backgroundColor: '#EDEEEC'
+    backgroundColor: '#dadada',
   },
    icon:{
     resizeMode: 'center'

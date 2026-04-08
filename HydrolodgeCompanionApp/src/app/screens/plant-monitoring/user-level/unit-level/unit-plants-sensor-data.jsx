@@ -219,7 +219,7 @@ const localStyles = StyleSheet.create({
     },
     plantList: {
         minHeight: 370,
-        backgroundColor: '#EDEEEC',
+        backgroundColor: '#dadada',
         marginBottom: 10,
         padding: 10,
         borderRadius: 10
