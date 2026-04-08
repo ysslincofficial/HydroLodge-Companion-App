@@ -1,132 +1,164 @@
-// Code based on template from: https://www.geeksforgeeks.org/react-native/create-a-password-validator-using-react-native/ 
-// Import useState hook from React
 import { useState } from 'react';
-// Import core UI components and utilities from react-native
 import {  View, Text, TextInput, StyleSheet, ScrollView} from 'react-native';
 import ButtonDefault from '@/src/components/buttons/button-default';
-import PasswordTextInput from '@/src/components/input-fields/password-text-input';
-import EmailTextInput from '@/src/components/input-fields/email-text-input';
-import ButtonQuarterWidth from '@/src/components/buttons/button-quarter-width';
-import ConfirmPasswordTextInput from '@/src/components/input-fields/confirm-password-text-input';
-import GenericTextInput from '@/src/components/input-fields/generic-text-input';
 import styles from '../../../style'
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import { usePathname, useRouter } from 'expo-router';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
-// Function to evaluate password strength
-const getPasswordStrength = (password) => {
-  // Array of regex conditions to check password criteria
-  const conditions = [
-    /\d/, // has digit
-    /[a-z]/, // has lowercase
-    /[A-Z]/, // has uppercase
-    /[@#$%^&*!.,]/, // has special char
-    /^\S+$/, // no whitespace
-  ];
 
-  // Filter conditions that the password passes
-  const passed = conditions.filter((regex) => regex.test(password));
-  // Array to store suggestions for improving password
-  const suggestions = [];
+// Code adapted from template at: https://www.geeksforgeeks.org/react-native/create-a-password-validator-using-react-native/ 
 
-  // Add suggestion if password lacks a digit
-  if (!/\d/.test(password)) suggestions.push('Add at least one digit (0-9)');
-  // Add suggestion if password lacks a lowercase letter
-  if (!/[a-z]/.test(password)) suggestions.push('Add a lowercase letter (a-z)');
-  // Add suggestion if password lacks an uppercase letter
-  if (!/[A-Z]/.test(password)) suggestions.push('Add an uppercase letter (A-Z)');
-  // Add suggestion if password lacks a special character
-  if (!/[@#$%^&*!.,]/.test(password)) suggestions.push('Add a special character (@#$%^&*!)');
-  // Add suggestion if password contains whitespace
-  if (!/^\S+$/.test(password)) suggestions.push('Remove any whitespace');
 
-  // Number of conditions passed
-  const strength = passed.length;
-
-  // Return password strength details
-  return {
-    score: strength, // Number of criteria met
-    suggestions, // Suggestions for improvement
-    label: // Strength label based on number of criteria met
-      strength === 5
-        ? 'Strong'
-        : strength >= 3
-        ? 'Medium'
-        : strength > 0
-        ? 'Weak'
-        : 'Very Weak',
-  };
-};
-
-// Main App component
 export default function RegistrationPage() {
-      const router = useRouter()
-    const pathname = usePathname();
 
-  // State to store password input
+  const router = useRouter()
+  const pathname = usePathname();
+
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState('');
   const [confirmPassword, setconfirmPassword] = useState('');
+  
+
+
+  /**
+   * Function to evaluate password strength
+   */
+  const getPasswordStrength = (password) => {
+    const conditions = [
+      /(?=.{8,15}$)/,  //should check for 8 to 15 chars
+      /\d/, // has digit
+      /[a-z]/, // has lowercase
+      /[A-Z]/, // has uppercase
+      /[@#$%^&*!.,]/, // has special char
+      /^\S+$/, // no whitespace
+    ];
+
+    // Filter conditions that the password passes
+    const passed = conditions.filter((regex) => regex.test(password));
+
+    // conditions get added when the conditions arent met
+    const suggestions = []
+
+    // Eight to Twelve Chars
+      if (!/(?=.{8,15}$)/.test(password)) suggestions.push('Minimum of Eight Characters');
+
+    // Add suggestion if password lacks a least one number
+      if (!/\d/.test(password)) suggestions.push('Add at least one number(0-9)');
+
+    // Add suggestion if password lacks a lowercase letter
+      if (!/[a-z]/.test(password)) suggestions.push('Add a lowercase letter (a-z)');
+
+    // Add suggestion if password lacks an uppercase letter
+      if (!/[A-Z]/.test(password)) suggestions.push("'Add an uppercase letter (A-Z)'");
+
+    // Add suggestion if password lacks a special character
+      if (!/[@#$%^&*!.,]/.test(password)) suggestions.push('Add a special character (@#$%^&*!)');
+
+    // Add suggestion if password contains whitespace
+      if (!/^\S+$/.test(password)) suggestions.push('Remove any whitespace');
+
+    // Number of conditions passed
+    const strength = passed.length;
+
+    // Return password strength details
+    return {
+      score: strength,
+      suggestions,
+      label:
+        strength === 6
+          ? 'Strong'
+          : strength >= 4
+          ? 'Medium'
+          : strength > 0
+          ? 'Weak'
+          : 'Very Weak',
+    };
+  };
+
   // Destructure password strength details
   const { score, label, suggestions } = getPasswordStrength(password);
 
-const Register = async (e) => {
-  e.preventDefault();
-  const dataToSend = [firstName, lastName, email, password];
-
-
-  try {
-  const response = await fetch('API ENDPOINT HERE', {
-  method: 'POST',
-  headers: {
-  'Content-Type': 'application/json',
-  },
-  body: JSON.stringify({ myDataArray: dataToSend }),
-  });
-  const result = await response.json();
-  console.log("Success:", result);
-  } catch (error) {
-  console.error("couldn't send data:", error);
-  }
-};
-
-  // Function to get color based on strength label
+  /**
+   * Function to get color based on passowrd strength label
+   */
   const getColor = () => {
     switch (label) {
       case 'Strong':
-        return 'green'; // Green for strong password
+        return 'green';
       case 'Medium':
-        return 'orange'; // Orange for medium password
+        return 'orange';
       case 'Weak':
-        return 'red'; // Red for weak password
+        return 'red';
       default:
         return 'gray'; // Gray for very weak or default
     }
   };
 
+
+
+  /**
+   * Backend integration function
+   * @param {*} e 
+   */
+  const Register = async (e) => {
+    e.preventDefault();
+    const dataToSend = [firstName, lastName, email, password];
+
+    try {
+      const response = await fetch('API ENDPOINT HERE', {
+      method: 'POST',
+      headers: {
+      'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ myDataArray: dataToSend }),});
+      const result = await response.json();
+      console.log("Success:", result);
+    } 
+    catch (error) {
+      console.error("couldn't send data:", error);
+    }
+  };
+
+  //Booleans to for error handling and disable state for Register button
+  const invalidFirstName = (firstName.length<2 || (!/\d/,/[@#$%^&*!.,]/.test(firstName)));
+
+  const invalidLastName = (lastName.length<2 || (!/\d/,/[@#$%^&*!.,]/.test(lastName)));
+
+  const invalidEmail = (email.length > 0 && (!/\S+@\S+\.\S+/.test(email)));
+
+  const invalidPwd = !(password.length > 0 && suggestions.length==0);
+
+  const passwordsDoNotMatch =  (confirmPassword.length > 0 && password !== confirmPassword);
+
+  //manages the disabled state of the Register button
+  const anyInvalid = (invalidPwd || invalidEmail || invalidFirstName || invalidLastName || passwordsDoNotMatch);
+
   // Render UI
   return (
-    <SafeAreaView>
-        <View>
-                {pathname !== '/screens/landing' && (
-                    <FontAwesome6 name="arrow-left" size={40} color="black" style={registrationStyles.backButton} onPress={router.back}/>)
-                }
-          </View>
-    <View style={registrationStyles.container}>
-   
+    <SafeAreaView style={{flex:1}}>
+      <View>
+          {pathname !== '/screens/landing' && (
+              <FontAwesome6 name="arrow-left" size={40} color="black" style={localStyles.backButton} onPress={router.back}/>)
+          }
+      </View>
+
+      <View style={localStyles.container}>
       <Text style={styles.headerDefault}>ACCOUNT REGISTRATION</Text>
 
       <Text style={styles.fieldNames}>First Name:</Text>
-      <GenericTextInput value={firstName} onChangeText={setFirstName} placeholder= "First Name"/>
+      <TextInput value={firstName} onChangeText={setFirstName} placeholder= "First Name" style={localStyles.input}/>
+            {invalidFirstName && firstName.length>0 && (<Text style = {[styles.errorMessage,{marginTop: -10, marginBottom: 10}]}>Invalid First Name</Text>)}
 
       <Text style={styles.fieldNames}> Last Name:</Text>  
-      <GenericTextInput value={lastName} onChangeText={setLastName} placeholder= "Last Name"/>
+      <TextInput value={lastName} onChangeText={setLastName} placeholder= "Last Name" style={localStyles.input}/>
+            {invalidLastName && lastName.length>0 && (<Text style = {[styles.errorMessage,{marginTop: -10, marginBottom: 10}]}>Invalid Last Name</Text>)}
 
       <Text style={styles.fieldNames}> Email:</Text>
-      <EmailTextInput value={email} onChangeText={setEmail}/>
+      <TextInput value={email} onChangeText={setEmail} placeholder='Enter email Address' inputMode='EmailTextInput' style={localStyles.input}/>
+        {invalidEmail && (<Text style = {[styles.errorMessage,{marginTop: -10, marginBottom: 10}]}>Email address invalid</Text>)}
 
       <Text style={styles.fieldNames}> Password: </Text>
       <TextInput style={styles.input} 
@@ -138,10 +170,12 @@ const Register = async (e) => {
 
       <Text 
       style={styles.fieldNames}> Confirm Password:</Text>
-      <ConfirmPasswordTextInput value={confirmPassword} onChangeText={setconfirmPassword} />
+      <TextInput value={confirmPassword} onChangeText={setconfirmPassword} placeholder='Confirm Password' secureTextEntry style={localStyles.input} />
+      
+      {passwordsDoNotMatch && (<Text style = {[styles.errorMessage,{marginTop: -10, marginBottom: 10}]}>Confirmation Password Does Not Match Password</Text>)}
 
       {/* Strength meter bar */}
-      <View style={[registrationStyles.strengthMeter,{
+      <View style={[localStyles.strengthMeter,{
             backgroundColor: getColor(), // Color based on strength
             width: `${(score / 5) * 100}%`, // Width proportional to score
           },
@@ -149,34 +183,36 @@ const Register = async (e) => {
       />
 
       {/* Strength label */}
-      <Text style={[registrationStyles.label, { color: getColor() }]}>
+      {password!=="" && <Text style={[localStyles.label, { color: getColor() }]}>
         Strength: {label}
-      </Text>
+      </Text>}
 
-      {/* Suggestions box, shown if there are suggestions */}
-      {suggestions.length > 0 && (
-        <View style={registrationStyles.suggestionBox}>
-          <Text style={registrationStyles.suggestionTitle}>
-            Suggestions to improve password:
+
+      {/* Suggestions box */}
+      {invalidPwd && <View style={localStyles.suggestionBox} pointerEvents='none' >
+          <Text style={localStyles.suggestionTitle}>
+            Password Requirements:
           </Text>
           {/* List each suggestion */}
           {suggestions.map((s, index) => (
-            <Text key={index} style={registrationStyles.suggestionText}>
+            <Text key={index} style={localStyles.suggestionText}>
               • {s}
             </Text>
           ))}
-        </View>
-      )}
-
-      <ButtonDefault text="REGISTER" onPress={() => router.navigate('/screens/account/login-page')}/>
-
-    </View>
+        </View>}
+      </View>
+      <View style={[localStyles.registerContainer]}>
+        {/* Register Button only enabled once password criteria met and passwords match */}
+        {/* TODO: also have this include other fields */}
+      <ButtonDefault  text="REGISTER" onPress={() => router.navigate('/screens/account/login-page')} disabled={anyInvalid}/>
+      </View>
+    
     </SafeAreaView>
   );
 }
 
 // Styles for the components
-const registrationStyles = StyleSheet.create({
+const localStyles = StyleSheet.create({
  
   container: {
     // flex: 1,
@@ -216,13 +252,24 @@ const registrationStyles = StyleSheet.create({
     fontWeight: 'bold', // Bold text
     marginBottom: 6, // Space below title
     color: '#333', // Dark text color
+    textAlign: 'center'
   },
   suggestionText: {
-    color: '#555', // Slightly lighter text color
+    color: '#f83535', // Slightly lighter text color
     fontSize: 14, // Font size
   },
-      backButton:{
-        width: 50,
-        paddingLeft: 18
-    }
+    backButton:{
+      width: 50,
+      paddingLeft: 18
+    },
+    registerContainer: {
+      // flex: 1,
+      position: 'absolute',
+      bottom: 0,
+      left: 0,
+      right: 0,
+        alignItems: "center",
+      marginBottom: 50,
+      backgroundColor: '#F7F5F3'
+  },
 });
