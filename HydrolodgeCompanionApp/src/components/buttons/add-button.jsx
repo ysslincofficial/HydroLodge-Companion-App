@@ -15,11 +15,12 @@ export default function AddButton({onPress }) {
 const localStyles = StyleSheet.create({
   button: {
     borderStyle: "dashed",
-    borderWidth: 3,
+    borderWidth: 5,
     paddingVertical: 1,
     paddingHorizontal: 15,
     backgroundColor: 'white',
-    width: 380,
+    width: 390,
+    height: 50,
     margin: 5,
   },
   buttonText: {

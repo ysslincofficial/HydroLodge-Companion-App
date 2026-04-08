@@ -1,5 +1,5 @@
 import NavBar from '@/src/components/nav-bar/nav-bar'
-import { useRouter } from 'expo-router'
+import { useNavigation, useRouter } from 'expo-router'
 import { View, Text, Button, ScrollView, FlatList, StyleSheet } from 'react-native'
 import style from '@/src/style'
 import LayerSelectionBar from '@/src/components/layer-selection-bar'
@@ -12,6 +12,10 @@ import AddButton from '@/src/components/buttons/add-button'
 import SensorDataItem from '@/src/components/sensor-data-item'
 
 export default function UnitPlantsSensorData() {
+    /**
+     * Seed data for lodge name
+     */
+    const lodgeName = "Lodge 1"
     /**
      * Seed data for demo purposes
      */
@@ -166,19 +170,26 @@ export default function UnitPlantsSensorData() {
      * @param {*} id 
      */
     const navigateToPlantView = (id) => {
-        router.navigate('/screens/plant-monitoring/user-level/unit-level/plant-level/unit-plant', {id}) // pass id for use in effect
+        router.navigate({
+            pathname: '/screens/plant-monitoring/user-level/unit-level/plant-level/unit-plant',
+            params: {
+                lodgeName: lodgeName,
+                plantID: id,
+                plantName: currentList[id - 1].PlantName
+            }
+        }) // pass id for use in effect
     }
 
     return (
         <SafeAreaView style={{flex:1}}>
             <NavBar />
-            <ScrollView contentContainerStyle={{alignItems:'center'}}>
-                <Text style ={[style.headerDefault]}>Lodge 1</Text>
+            <ScrollView contentContainerStyle={{alignItems:'center', marginTop: '100'}}>
+                <Text style ={[style.headerDefault]}>{lodgeName}</Text>
                 <LayerSelectionBar onChange={onLayerChange} style={localStyles.layerSelectionBar}/>
                 {/* the flatlist will likely have scrolling disabled, see https://www.w3tutorials.net/blog/error-virtualizedlists-should-never-be-nested-inside-plain-scrollviews-with-the-same-orientation/*/}
                 <FlatList 
                     data={currentList}
-                    renderItem={({item}) => <ButtonFullWithIcon text={item.PlantName} onPress={navigateToPlantView}/>}
+                    renderItem={({item}) => <ButtonFullWithIcon text={item.PlantName} onPress={() => {navigateToPlantView(item.PlantID)}}/>}
                     keyExtractor={item => item.PlantID}
                     scrollEnabled={false}
                     ListFooterComponent={includeAddPlantButton ? // only include the add plant button if there are less than 5 slots left
@@ -197,6 +208,7 @@ export default function UnitPlantsSensorData() {
                     <SensorDataItem text="Humidity" sensorData="50%" sensorReading="Moderate" ranking={2} />
                 </View>
             </ScrollView>
+                <NavBar />
         </SafeAreaView>
     )
 }
@@ -207,7 +219,7 @@ const localStyles = StyleSheet.create({
     },
     plantList: {
         minHeight: 370,
-        backgroundColor: '#EDEEEC',
+        backgroundColor: '#dadada',
         marginBottom: 10,
         padding: 10,
         borderRadius: 10

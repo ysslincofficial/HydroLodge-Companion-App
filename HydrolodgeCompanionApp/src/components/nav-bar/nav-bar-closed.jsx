@@ -7,7 +7,7 @@ import AntDesign from '@expo/vector-icons/AntDesign';
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import { usePathname, useRouter } from 'expo-router';
 
-export default function NavBarClosed({onOpen, backBool}){
+export default function NavBarClosed({onOpen}){
     const router = useRouter()
     const pathname = usePathname();
 
@@ -39,11 +39,13 @@ export default function NavBarClosed({onOpen, backBool}){
 
 const localStyles = StyleSheet.create({
     navbar:{
-        backgroundColor: '#EDEEEC', 
+        backgroundColor: '#bebebe',
         height: 60,
         width: 400,
         borderRadius: 10,
-        zIndex: 1
+        zIndex: 1,
+        position: 'absolute',
+        top: 50
     },
     container:{
         flex: 1,

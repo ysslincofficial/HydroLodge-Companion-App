@@ -3,13 +3,16 @@
 import { useState } from 'react';
 // Import core UI components and utilities from react-native
 import {  View, Text, TextInput, StyleSheet, ScrollView} from 'react-native';
-import ButtonDefault from '../components/buttons/button-default';
-import PasswordTextInput from '../components/input-fields/password-text-input';
-import EmailTextInput from "../components/input-fields/email-text-input";
-import ButtonQuarterWidth from "../components/buttons/button-quarter-width";
-import ConfirmPasswordTextInput from '../components/input-fields/confirm-password-text-input';
-import GenericTextInput from '../components/input-fields/generic-text-input';
-import styles from '../style'
+import ButtonDefault from '@/src/components/buttons/button-default';
+import PasswordTextInput from '@/src/components/input-fields/password-text-input';
+import EmailTextInput from '@/src/components/input-fields/email-text-input';
+import ButtonQuarterWidth from '@/src/components/buttons/button-quarter-width';
+import ConfirmPasswordTextInput from '@/src/components/input-fields/confirm-password-text-input';
+import GenericTextInput from '@/src/components/input-fields/generic-text-input';
+import styles from '../../../style'
+import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
+import { usePathname, useRouter } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 // Function to evaluate password strength
 const getPasswordStrength = (password) => {
@@ -58,6 +61,9 @@ const getPasswordStrength = (password) => {
 
 // Main App component
 export default function RegistrationPage() {
+      const router = useRouter()
+    const pathname = usePathname();
+
   // State to store password input
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -103,8 +109,14 @@ const Register = async (e) => {
 
   // Render UI
   return (
+    <SafeAreaView>
+        <View>
+                {pathname !== '/screens/landing' && (
+                    <FontAwesome6 name="arrow-left" size={40} color="black" style={registrationStyles.backButton} onPress={router.back}/>)
+                }
+          </View>
     <View style={registrationStyles.container}>
-      
+   
       <Text style={styles.headerDefault}>ACCOUNT REGISTRATION</Text>
 
       <Text style={styles.fieldNames}>First Name:</Text>
@@ -156,9 +168,10 @@ const Register = async (e) => {
         </View>
       )}
 
-      <ButtonDefault text="REGISTER" onPress={Register}/>
+      <ButtonDefault text="REGISTER" onPress={() => router.navigate('/screens/account/login-page')}/>
 
     </View>
+    </SafeAreaView>
   );
 }
 
@@ -166,7 +179,8 @@ const Register = async (e) => {
 const registrationStyles = StyleSheet.create({
  
   container: {
-    flex: 1,
+    // flex: 1,
+    marginTop: 20,
     justifyContent: "center",
     alignItems: "center",
     backgroundColor: '#F7F5F3'
@@ -207,4 +221,8 @@ const registrationStyles = StyleSheet.create({
     color: '#555', // Slightly lighter text color
     fontSize: 14, // Font size
   },
+      backButton:{
+        width: 50,
+        paddingLeft: 18
+    }
 });

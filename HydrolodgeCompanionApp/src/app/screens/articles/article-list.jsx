@@ -7,17 +7,12 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 
 export default function ArticleList() {
     const router = useRouter()
-    const bodyText = `Body-ody-ody-ody-ody-ody-ody-ody
-Ody-ody-ody-ody-ody-ody-ody
-Body-ody-ody-ody-ody-ody-ody-ody
-Ody-ody-ody-ody-ody-ody-ody
-Body-ody-ody-ody-ody-ody-ody-ody
-Ody-ody-ody-ody-ody-ody-ody`
+    const bodyText = `Body text of the article goes here. This will be a preview paragraph of the article contents.Body text of the article goes here. This will be a preview paragraph of the article contents.`
     return (
         <SafeAreaView>
             <NavBar/>
-               <Text style={[styles.headerDefault,{marginTop: 40}]}>List of Articles For</Text>
-               <Text style={[styles.subtitle]}>'Hydroponics'</Text>
+               <Text style={[styles.headerDefault,{marginTop: 100}]}>List of Articles For</Text>
+               <Text style={[styles.subtitle]}>'Plant Care & Growing Basics'</Text>
             <ScrollView>
             <View style={{paddingTop: 20, paddingBottom: 150, flex: 1, justifyContent: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: 10}}>
                 <ArticlePreviewCard title="Setting Up Your Hydrolodge" bodyText={bodyText} onPress={()=>router.navigate('/screens/articles/article')}/>
