@@ -9,12 +9,11 @@ import { SafeAreaView } from 'react-native-safe-area-context'
     // via passing info or calling API
 export default function Article() {
     const router = useRouter()
-        const bodyText = `Body-ody-ody-ody-ody-ody-ody-ody Ody-ody-ody-ody-ody-ody-ody Body-ody-ody-ody-ody-ody-ody-ody
-                        Ody-ody-ody-ody-ody-ody-ody Body-ody-ody-ody-ody-ody-ody-ody Ody-ody-ody-ody-ody-ody-ody`
+        const bodyText = `Body text of the article goes here. This will be a paragraph of the article contents. Body text of the article goes here. This will be a paragraph of the article contents. Body text of the article goes here. This will be a paragraph of the article contents. Body text of the article goes here. This will be a paragraph of the article contents.`
     return (
           <SafeAreaView>
                    <NavBar/>
-                   <ScrollView style={{marginTop: 30}}>
+                   <ScrollView style={{marginTop: 100}}>
                     <View style={{paddingBottom: 50, flex: 1, justifyContent: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: 10}}>
                     <ArticleFullCard title="Setting Up Your Hydrolodge" subtitle={"Plant Care & Growing Basics"} bodyText={bodyText}/>
                     </View>     
