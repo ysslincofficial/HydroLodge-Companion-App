@@ -5,6 +5,7 @@ import styles from '../../../style'
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import { usePathname, useRouter } from 'expo-router';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useWindowDimensions } from 'react-native';
 
 
 // Code adapted from template at: https://www.geeksforgeeks.org/react-native/create-a-password-validator-using-react-native/ 
@@ -131,10 +132,73 @@ export default function RegistrationPage() {
 
   const invalidPwd = !(password.length > 0 && suggestions.length==0);
 
-  const passwordsDoNotMatch =  (confirmPassword.length > 0 && password !== confirmPassword);
+  const passwordsDoNotMatch =  !(confirmPassword.length>0 && password === confirmPassword);
 
   //manages the disabled state of the Register button
   const anyInvalid = (invalidPwd || invalidEmail || invalidFirstName || invalidLastName || passwordsDoNotMatch);
+
+      const height = useWindowDimensions().height;
+      const width = useWindowDimensions().width;
+      const localStyles = StyleSheet.create({
+        container: {
+          // flex: 1,
+          marginTop: 20,
+          justifyContent: "center",
+          alignItems: "center",
+          backgroundColor: "#F7F5F3",
+        },
+        input: {
+          borderWidth: 1,
+          padding: 12,
+          fontSize: 16,
+          borderRadius: 8,
+          borderColor: "#ddd",
+          marginBottom: 16,
+          backgroundColor: "#fff",
+          width: 350,
+        },
+        strengthMeter: {
+          height: 8, // Height of meter bar
+          borderRadius: 4, // Rounded corners
+          marginBottom: 8, // Space below meter
+        },
+        label: {
+          fontSize: 16, // Font size
+          marginBottom: 12, // Space below label
+          fontWeight: "600", // Semi-bold text
+        },
+        suggestionBox: {
+          backgroundColor: "#fff", // White background
+          padding: 12, // Padding inside box
+          borderRadius: 8, // Rounded corners
+          borderColor: "#eee", // Border color
+          borderWidth: 1, // Border thickness
+        },
+        suggestionTitle: {
+          fontWeight: "bold", // Bold text
+          marginBottom: 6, // Space below title
+          color: "#333", // Dark text color
+          textAlign: "center",
+        },
+        suggestionText: {
+          color: "#f83535", // Slightly lighter text color
+          fontSize: 14, // Font size
+        },
+        backButton: {
+          width: 50,
+          paddingLeft: 18,
+        },
+        registerContainer: {
+          // flex: 1,
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          alignItems: "center",
+          marginBottom: 50,
+          backgroundColor: "#F7F5F3",
+        },
+      });
 
   // Render UI
   return (
@@ -170,7 +234,7 @@ export default function RegistrationPage() {
 
       <Text style={styles.fieldNames}> Confirm Password:</Text>
         <TextInput value={confirmPassword} onChangeText={setconfirmPassword} placeholder='Confirm Password' secureTextEntry style={localStyles.input} />
-          {passwordsDoNotMatch && (<Text style = {[styles.errorMessage,{marginTop: -10, marginBottom: 10}]}>Confirmation Password Does Not Match Password</Text>)}
+          {passwordsDoNotMatch && confirmPassword.length>0 && (<Text style = {[styles.errorMessage,{marginTop: -10, marginBottom: 10}]}>Confirmation Password Does Not Match Password</Text>)}
 
       {/* Strength meter bar */}
       <View style={[localStyles.strengthMeter,{backgroundColor: getColor(), width: `${(score / 5) * 95}%`}]}/>
@@ -198,64 +262,5 @@ export default function RegistrationPage() {
 }
 
 // Styles for the components
-const localStyles = StyleSheet.create({
- 
-  container: {
-    // flex: 1,
-    marginTop: 20,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: '#F7F5F3'
-  },
-  input: {
-    borderWidth: 1, 
-        padding: 12, 
-        fontSize: 16, 
-        borderRadius: 8,
-        borderColor: '#ddd',
-        marginBottom: 16, 
-        backgroundColor: '#fff',
-        width: 350
-  },
-  strengthMeter: {
-    height: 8, // Height of meter bar
-    borderRadius: 4, // Rounded corners
-    marginBottom: 8, // Space below meter
-  },
-  label: {
-    fontSize: 16, // Font size
-    marginBottom: 12, // Space below label
-    fontWeight: '600', // Semi-bold text
-  },
-  suggestionBox: {
-    backgroundColor: '#fff', // White background
-    padding: 12, // Padding inside box
-    borderRadius: 8, // Rounded corners
-    borderColor: '#eee', // Border color
-    borderWidth: 1, // Border thickness
-  },
-  suggestionTitle: {
-    fontWeight: 'bold', // Bold text
-    marginBottom: 6, // Space below title
-    color: '#333', // Dark text color
-    textAlign: 'center'
-  },
-  suggestionText: {
-    color: '#f83535', // Slightly lighter text color
-    fontSize: 14, // Font size
-  },
-    backButton:{
-      width: 50,
-      paddingLeft: 18
-    },
-    registerContainer: {
-      // flex: 1,
-      position: 'absolute',
-      bottom: 0,
-      left: 0,
-      right: 0,
-        alignItems: "center",
-      marginBottom: 50,
-      backgroundColor: '#F7F5F3'
-  },
-});
+
+

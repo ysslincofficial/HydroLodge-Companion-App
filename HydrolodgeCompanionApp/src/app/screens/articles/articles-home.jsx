@@ -8,13 +8,14 @@ import { SafeAreaView, SafeAreaProvider } from 'react-native-safe-area-context'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useState } from 'react'
 import SearchButton from '@/src/components/buttons/search-button'
+import { useWindowDimensions } from 'react-native'
 // import React, { useState } from 'react';
 // import { View, Text, FlatList, TextInput, StyleSheet } from 'react-native';
 
 export default function ArticlesHome() {
     const router = useRouter()
     const insets = useSafeAreaInsets()
-
+    
     const categories = [
         {
             categoryID: 1,
@@ -61,6 +62,35 @@ export default function ArticlesHome() {
         setFilteredData(filtered);
   };
 
+    const height = useWindowDimensions().height;
+    const width = useWindowDimensions().width;
+    const localStyles = StyleSheet.create({
+    categoryStyle: {
+      flex: 1,
+      marginBottom: 20,
+      justifyContent: "center",
+      alignItems: "center",
+      borderRadius: 10,
+    },
+    input: {
+      width: width*.7,
+      height: 50,
+      borderWidth: 1,
+      padding: 12,
+      fontSize: 16,
+      borderRadius: 8,
+      borderColor: "#ddd",
+      backgroundColor: "#fff",
+    },
+    container: {
+      padding: 5,
+      gap: 5,
+      justifyContent: "space-around",
+      flexDirection: "row",
+      alignContent: "center",
+    },
+  });
+  
     return (
         <SafeAreaProvider>
            
@@ -92,30 +122,3 @@ export default function ArticlesHome() {
     ) 
 }
 
-const localStyles = StyleSheet.create({
-    categoryStyle:{
-        flex: 1,
-        marginBottom: 10,
-        justifyContent: 'center',
-        alignItems: 'center',
-        borderRadius: 10,
-    },
-    input: {
-        width: 300,
-        height: 50,
-        borderWidth: 1, 
-        padding: 12, 
-        fontSize: 16, 
-        borderRadius: 8,
-        borderColor: '#ddd', 
-        backgroundColor: '#fff'
-  },
-  container:{
-    padding: 5,
-    gap: 5,
-    justifyContent: 'space-around',
-    flexDirection: 'row',
-    alignContent: 'center'
-  }
-   
-})
