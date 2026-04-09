@@ -1,5 +1,8 @@
-import { useRouter } from 'expo-router'
 import { View, Text, Button } from 'react-native'
+import { useRouter } from 'expo-router'
+import { SafeAreaView, useSafeAreaInsets,SafeAreaProvider } from 'react-native-safe-area-context';
+import { useWindowDimensions } from 'react-native';
+
 
 export default function AccountInformation() {
     const router = useRouter()

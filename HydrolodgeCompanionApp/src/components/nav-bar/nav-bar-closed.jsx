@@ -6,10 +6,44 @@ import {View, StyleSheet, Alert, Pressable} from 'react-native'
 import AntDesign from '@expo/vector-icons/AntDesign';
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import { usePathname, useRouter } from 'expo-router';
-
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useWindowDimensions } from 'react-native';
 export default function NavBarClosed({onOpen}){
     const router = useRouter()
     const pathname = usePathname();
+
+      const insets = useSafeAreaInsets();
+      const height = useWindowDimensions().height;
+      const width = useWindowDimensions().width;
+
+    const localStyles = StyleSheet.create({
+      navbar: {
+        backgroundColor: "#bebebe",
+        height: height*0.07,
+        width: width*0.98,
+        borderRadius: 10,
+        zIndex: 1,
+        position: "absolute",
+        top: insets.top,
+        alignSelf: 'center'
+      },
+      container: {
+        flex: 1,
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        padding: height*0.025,
+        paddingHorizontal: 18,
+        paddingTop: height*0.045
+      },
+      icon: {
+        height: height*0.055,
+      },
+      backButton: {
+        width: height*0.06,
+        paddingLeft: 18,
+      },
+    });
 
     return(
         <View style={localStyles.navbar}>
@@ -37,29 +71,4 @@ export default function NavBarClosed({onOpen}){
     );
 }
 
-const localStyles = StyleSheet.create({
-    navbar:{
-        backgroundColor: '#bebebe',
-        height: 60,
-        width: 400,
-        borderRadius: 10,
-        zIndex: 1,
-        position: 'absolute',
-        top: 50
-    },
-    container:{
-        flex: 1,
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        padding: 20,
-        paddingTop: 40
-    },
-    icon:{
-        height: 50
-    },
-    backButton:{
-        width: 50,
-        paddingLeft: 18
-    }
-});
+
