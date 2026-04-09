@@ -102,7 +102,7 @@ export default function UnitPlant() {
             </View>
             <View style={{flex:1, alignItems: 'flex-end'}}>
                 <View style={localStyles.deleteButtonSection}>
-                    <DeleteButton text="DELETE PLANT" onPress={navigateToDeletePlantView}/>
+                    <DeleteButton text="DELETE PLANT" onPress={() => router.navigate(navigateToDeletePlantView)}/>
                 </View>
             </View>
             </View>
