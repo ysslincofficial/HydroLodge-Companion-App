@@ -28,6 +28,10 @@ export default function UnitPlantsSensorData() {
    */
   const lodgeName = "Lodge 1";
   /**
+   * Seed data for lodge ID
+   */
+  const lodgeID = 67;
+  /**
    * Seed data for demo purposes
    */
   const sensorDataSeed = [
@@ -202,6 +206,20 @@ export default function UnitPlantsSensorData() {
     }); // pass id for use in effect
   };
 
+  /**
+   * Callback for navigation to avoid rendering bug
+   * @param {*} id
+   */
+  const navigateToDeleteLodge = () => {
+    router.navigate({
+      pathname: "/screens/plant-monitoring/user-level/delete-unit",
+      params: {
+        lodgeName: lodgeName,
+        lodgeID: lodgeID
+      },
+    }); // pass id for use in effect
+  };
+
   const height = useWindowDimensions().height;
   const width = useWindowDimensions().width;
   const localStyles = StyleSheet.create({
@@ -286,14 +304,7 @@ export default function UnitPlantsSensorData() {
           style={{ flex: 1, alignItems: "flex-end", marginTop: insets.top }}
         >
           <View style={localStyles.deleteButtonSection}>
-            <DeleteButton
-              text="DELETE LODGE"
-              onPress={() => {
-                router.navigate(
-                  "/screens/plant-monitoring/user-level/user-units",
-                );
-              }}
-            />
+            <DeleteButton text="DELETE LODGE" onPress={navigateToDeleteLodge} />
           </View>
         </View>
       </ScrollView>
