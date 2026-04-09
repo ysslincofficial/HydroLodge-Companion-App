@@ -4,8 +4,7 @@ import styles from '../../style';
 // TODO: add 'eye' button to hide/show password
 // Code template pulled from: https://www.geeksforgeeks.org/react-native/create-a-password-validator-using-react-native/
 
-export default function PasswordTextInput(){
-const [password, setPassword] = useState('');
+export default function PasswordTextInput({password, onChangeText}){
 
 /* Password input field */
 return(<TextInput
@@ -13,7 +12,7 @@ return(<TextInput
     secureTextEntry // Hide input text
     placeholder="Enter your password"
     value={password}
-    onChangeText={setPassword} // Update password state on change
+    onChangeText={onChangeText} // Update password state on change
 />)
 }
 
