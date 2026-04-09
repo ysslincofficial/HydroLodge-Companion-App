@@ -1,0 +1,1 @@
+export const _USER_ACCOUNT_ID = "_USER_ACCOUNT_ID"

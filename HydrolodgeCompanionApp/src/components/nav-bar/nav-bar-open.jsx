@@ -4,16 +4,16 @@ import AntDesign from '@expo/vector-icons/AntDesign';
 import ButtonFullWithIcon from '../buttons/button-full-width-with-icon';
 import { usePathname, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-
+import AsyncStorage from '@react-native-async-storage/async-storage'
 
 export default function NavBarOpen({onClose}){
     const router = useRouter()
     const pathname = usePathname()
-  
-    function logOut() {
-        // TODO: delete stored user ID 
-        router.navigate('/screens/login')
+
+    async function logOut() {
+        console.log("logOut()")
+        await AsyncStorage.clear()
+        router.replace('/screens/account/login-page')
     }
     const handleHomePress = () => {
         if (pathname === '/screens/landing') {
@@ -64,7 +64,7 @@ export default function NavBarOpen({onClose}){
                 <ButtonFullWithIcon text="Account Information" onPress={() => {router.navigate('/screens/account/account-information');onClose();}} iconName="circle-info"/>
             </View>
             <View style={localStyles.logOut}>
-                <ButtonFullWithIcon text="Logout" onPress={() => {router.navigate('/screens/account/login-page');onClose();}} iconName="door-open" style={localStyles.logOut}/>
+                <ButtonFullWithIcon text="Logout" onPress={() => {logOut();onClose();}} iconName="door-open" style={localStyles.logOut}/>
             </View>
        
         </SafeAreaView>
