@@ -6,16 +6,13 @@ import ButtonQuarterWidth from '../../../components/buttons/button-quarter-width
 import styles from '../../../style'
 import { useEffect } from 'react';
 import ButtonHalfWidth from '../../../components/buttons/button-half-width';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { Redirect, useRouter } from 'expo-router'
 import api from '../../../api/client'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { _USER_ACCOUNT_ID } from '../../../utils/constants'
 import { getUserAccountID } from '../../../utils/functions'
 import { ActivityIndicator } from 'react-native';
-
-import { SafeAreaView, useSafeAreaInsets,SafeAreaProvider } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router'
+import { SafeAreaView, useSafeAreaInsets, SafeAreaProvider } from 'react-native-safe-area-context';
 import { useWindowDimensions } from 'react-native';
 
 
@@ -45,6 +42,18 @@ export default function LoginPage() {
      * State variable to display errors
      */
     const [error, setError] = useState(null);
+
+    /**
+     * Hooks for styling purposes
+     */
+    const height = useWindowDimensions().height;
+    const width = useWindowDimensions().width;
+    const localStyles = StyleSheet.create({
+      logo: {
+        width: width * 0.5,
+        height: height * 0.25,
+      },
+    });
 
     /**
      * Uses axios to make a request to the API to validate credentials.
@@ -104,15 +113,6 @@ export default function LoginPage() {
     if (loggedIn) {
       return <Redirect href="/screens/landing" />
     }
-      
-    const height = useWindowDimensions().height;
-    const width = useWindowDimensions().width;
-    const localStyles = StyleSheet.create({
-      logo: {
-        width: width * 0.5,
-        height: height * 0.25,
-      },
-    });
     
     return (  
       <SafeAreaView paddingTop={insets.top}>
