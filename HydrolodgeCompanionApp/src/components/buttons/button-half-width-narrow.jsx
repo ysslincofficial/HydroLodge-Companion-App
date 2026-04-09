@@ -3,7 +3,7 @@ import styles from "../../style";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useWindowDimensions } from "react-native";
 
-export default function ButtonHalfWidthNarrow({ text, onPress,style }) {
+export default function ButtonHalfWidthNarrow({ text, onPress,style,disabled }) {
   const insets = useSafeAreaInsets();
   const height = useWindowDimensions().height;
   const width = useWindowDimensions().width;
@@ -15,9 +15,9 @@ export default function ButtonHalfWidthNarrow({ text, onPress,style }) {
     },
   });
   return (
-    <TouchableOpacity onPress={onPress}>
+    <TouchableOpacity onPress={onPress} disabled={disabled}>
       <View style={[styles.button, localStyles.button,style]}>
-        <Text style={styles.buttonText}>{text}</Text>
+        <Text style={[styles.buttonText,style]}>{text}</Text>
       </View>
     </TouchableOpacity>
   );
