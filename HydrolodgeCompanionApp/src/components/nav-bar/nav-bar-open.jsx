@@ -5,6 +5,7 @@ import ButtonFullWithIcon from '../buttons/button-full-width-with-icon';
 import { usePathname, useRouter } from 'expo-router';
 import { useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage'
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function NavBarOpen({onClose}){
     const router = useRouter()
