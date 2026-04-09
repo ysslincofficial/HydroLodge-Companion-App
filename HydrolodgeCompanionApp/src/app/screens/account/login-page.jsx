@@ -130,7 +130,7 @@ export default function LoginPage() {
     }
     
     return (  
-      <SafeAreaView paddingTop={insets.top}>
+      <SafeAreaView style={{paddingTop:insets.top}}>
         <View style={{height: '100%', justifyContent: "center", alignItems: "center", backgroundColor: '#F7F5F3'}}>
           <Text style={styles.headerDefault}>HYDROLODGE {"\n"}COMPANION APP</Text>
           <Image style={localStyles.logo} source={require('../../../../assets/images/yssl-logo.png')}/>
