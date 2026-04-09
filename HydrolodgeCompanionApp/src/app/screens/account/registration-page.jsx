@@ -191,6 +191,7 @@ export default function RegistrationPage() {
     invalidLastName ||
     passwordsDoNotMatch;
 
+  const insets = useSafeAreaInsets();
   const height = useWindowDimensions().height;
   const width = useWindowDimensions().width;
   const localStyles = StyleSheet.create({
@@ -207,14 +208,15 @@ export default function RegistrationPage() {
       fontSize: 16,
       borderRadius: 8,
       borderColor: "#ddd",
-      marginBottom: 16,
+      marginBottom: height * 0.02,
       backgroundColor: "#fff",
-      width: 350,
+      width: width * 0.85,
     },
     strengthMeter: {
       height: 8, // Height of meter bar
       borderRadius: 4, // Rounded corners
       marginBottom: 8, // Space below meter
+      marginTop: insets.bottom,
     },
     label: {
       fontSize: 16, // Font size
@@ -239,7 +241,7 @@ export default function RegistrationPage() {
       fontSize: 14, // Font size
     },
     backButton: {
-      width: 50,
+      width: width * 0.14,
       paddingLeft: 18,
     },
     registerContainer: {
@@ -251,6 +253,9 @@ export default function RegistrationPage() {
       alignItems: "center",
       marginBottom: 50,
       backgroundColor: "#F7F5F3",
+    },
+    registrationError: {
+      marginTop: -insets.bottom * 0.6,
     },
   });
 
@@ -280,9 +285,7 @@ export default function RegistrationPage() {
           style={localStyles.input}
         />
         {invalidFirstName && firstName.length > 0 && (
-          <Text
-            style={[styles.errorMessage, { marginTop: -10, marginBottom: 10 }]}
-          >
+          <Text style={[styles.errorMessage, localStyles.registrationError]}>
             Invalid First Name
           </Text>
         )}
@@ -295,9 +298,7 @@ export default function RegistrationPage() {
           style={localStyles.input}
         />
         {invalidLastName && lastName.length > 0 && (
-          <Text
-            style={[styles.errorMessage, { marginTop: -10, marginBottom: 10 }]}
-          >
+          <Text style={[styles.errorMessage, localStyles.registrationError]}>
             Invalid Last Name
           </Text>
         )}
@@ -311,9 +312,7 @@ export default function RegistrationPage() {
           style={localStyles.input}
         />
         {invalidEmail && (
-          <Text
-            style={[styles.errorMessage, { marginTop: -10, marginBottom: 10 }]}
-          >
+          <Text style={[styles.errorMessage, localStyles.registrationError]}>
             Email address invalid
           </Text>
         )}
@@ -336,9 +335,7 @@ export default function RegistrationPage() {
           style={localStyles.input}
         />
         {passwordsDoNotMatch && confirmPassword.length > 0 && (
-          <Text
-            style={[styles.errorMessage, { marginTop: -10, marginBottom: 10 }]}
-          >
+          <Text style={[styles.errorMessage, localStyles.registrationError]}>
             Confirmation Password Does Not Match Password
           </Text>
         )}
@@ -347,7 +344,7 @@ export default function RegistrationPage() {
         <View
           style={[
             localStyles.strengthMeter,
-            { backgroundColor: getColor(), width: `${(score / 5) * 95}%` },
+            { backgroundColor: getColor(), width: `${(score / 5) * 69}%` },
           ]}
         />
 
