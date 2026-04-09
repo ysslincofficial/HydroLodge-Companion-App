@@ -23,11 +23,12 @@ export default function UnitPlant() {
 
     const navigateToDeletePlantView = () => {
         router.navigate({
-            pathname: '/screens/plant-monitoring/user-level/unit-level/plant-level',
+            pathname: '/screens/plant-monitoring/user-level/unit-level/unit-plants-sensor-data',
             params: {
                 plantID: plantID
             }
         }) // pass id for use in delete call
+            //also needs to have the correct lodge level show up when return to lodge overview/sensor data page
     }
     const insets = useSafeAreaInsets();
     const height = useWindowDimensions().height;
