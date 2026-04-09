@@ -33,11 +33,11 @@ export default function AccountInformation() {
     },
     infoFont: {
       fontWeight: "bold",
-      fontSize: 16,
-      marginBottom: insets.bottom*.5
+      fontSize: 18,
+      marginBottom: insets.bottom*.33
     },
     editAccountInfoButton:{
-        marginTop: insets.bottom,
+        // marginTop: insets.bottom,
         alignSelf: 'center'
 
     }
@@ -56,17 +56,19 @@ export default function AccountInformation() {
           Account Information
         </Text>
         <View style={localStyles.container}>
-          <Text style={localStyles.infoFont}>First Name: {firstName}</Text>
-          <Text style={localStyles.infoFont}>Last Name: {lastName}</Text>
+          <Text style={localStyles.infoFont}>First Name:{"\t"}{firstName}</Text>
+          <Text style={localStyles.infoFont}>Last Name: {"\t"}{lastName}</Text>
           <Text style={localStyles.infoFont}>
-            Email: {"\t\t\t\t\t"}
+            Email: {"\t\t\t\t\t\t"}
             {privateEmail}
           </Text>
+          <View style={{marginTop: insets.bottom}}>
           <ButtonHalfWidthNarrow
             text="EDIT ACCOUNT INFO"
             onPress={() => router.navigate("/screens/account/edit-account")}
             style={localStyles.editAccountInfoButton}
           />
+          </View>
         </View>
       </View>
     </SafeAreaView>

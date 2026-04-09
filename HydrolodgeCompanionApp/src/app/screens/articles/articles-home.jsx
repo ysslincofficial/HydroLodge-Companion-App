@@ -88,6 +88,7 @@ export default function ArticlesHome() {
       justifyContent: "space-around",
       flexDirection: "row",
       alignContent: "center",
+
     },
     flatList: {
       gap: height * 0.03,
@@ -95,6 +96,7 @@ export default function ArticlesHome() {
       padding: 10,
       borderRadius: 10,
       alignSelf: "center",
+      marginTop: insets.top
     },
   });
 

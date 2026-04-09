@@ -277,7 +277,7 @@ export default function RegistrationPage() {
       <View style={localStyles.container}>
         <Text style={styles.headerDefault}>ACCOUNT REGISTRATION</Text>
 
-        <Text style={styles.fieldNames}>First Name:</Text>
+        <Text style={[styles.fieldNames,{marginTop: insets.bottom}]}>First Name:</Text>
         <TextInput
           value={firstName}
           onChangeText={setFirstName}

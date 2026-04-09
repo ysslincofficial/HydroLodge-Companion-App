@@ -79,7 +79,7 @@ export default function DeletePlant() {
 
       <View style={localStyles.deleteButtons}>
         <CancelButton text="CANCEL" onPress={() => router.back()} />
-        <DeleteButton text="DELETE PLANT" />
+        <DeleteButton text="DELETE PLANT" onPress={()=>router.navigate('/screens/plant-monitoring/user-level/unit-level/unit-plants-sensor-data')}/>
       </View>
     </SafeAreaView>
   );
