@@ -26,7 +26,7 @@ export default function UnitPlant() {
   const navigateToDeletePlantView = () => {
     router.navigate({
       pathname:
-        "/screens/plant-monitoring/user-level/unit-level/unit-plants-sensor-data",
+        "/screens/plant-monitoring/user-level/unit-level/plant-level/delete-plant",
       params: {
         plantID: plantID,
       },
@@ -131,7 +131,7 @@ export default function UnitPlant() {
           <View style={localStyles.deleteButtonSection}>
             <DeleteButton
               text="DELETE PLANT"
-              onPress={() => router.navigate(navigateToDeletePlantView)}
+              onPress={navigateToDeletePlantView}
             />
           </View>
         </View>
