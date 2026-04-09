@@ -65,38 +65,39 @@ export default function ArticlesHome() {
     const height = useWindowDimensions().height;
     const width = useWindowDimensions().width;
     const localStyles = StyleSheet.create({
-    categoryStyle: {
-      flex: 1,
-      marginBottom: 20,
-      justifyContent: "center",
-      alignItems: "center",
-      borderRadius: 10,
-    },
-    input: {
-      width: width*.7,
-      height: 50,
-      borderWidth: 1,
-      padding: 12,
-      fontSize: 16,
-      borderRadius: 8,
-      borderColor: "#ddd",
-      backgroundColor: "#fff",
-    },
-    container: {
-      padding: 5,
-      gap: 5,
-      justifyContent: "space-around",
-      flexDirection: "row",
-      alignContent: "center",
-    },
-  });
+      input: {
+        width: width * 0.7,
+        height: 50,
+        borderWidth: 1,
+        padding: 12,
+        fontSize: 16,
+        borderRadius: 8,
+        borderColor: "#ddd",
+        backgroundColor: "#fff",
+      },
+      container: {
+        padding: 5,
+        gap: 5,
+        justifyContent: "space-around",
+        flexDirection: "row",
+        alignContent: "center",
+      },
+        flatList: {
+          gap: height * 0.03,
+          backgroundColor: "#dadada",
+          padding: 10,
+          borderRadius: 10,
+          alignSelf: "center",
+      },
+    });
   
     return (
         <SafeAreaProvider>
            
             {/* Search bar is not currently active */}
-        <SafeAreaView style={{paddingTop: insets.top}}>
-            <Text style={[styles.headerDefault,{marginTop: 50}]}>Education Articles</Text>
+        <SafeAreaView>
+            <View style={{marginTop: insets.top}}>
+            <Text style={[styles.headerDefault,{marginTop: insets.top}]}>Education Articles</Text>
             <View style={localStyles.container}>
               <TextInput
                 style={[localStyles.input]}
@@ -106,18 +107,21 @@ export default function ArticlesHome() {
                 onChangeText={handleSearch}
             /><SearchButton onPress={()=>{navigateToArticlePreview(0,filteredData)}}/></View>
            
-            </SafeAreaView>
+            
         
         {/* Categories FlatList  */}
-        <View style={localStyles.categoryStyle}>
+        <View>
             <FlatList 
                 data={categories}
                 renderItem={({item}) => <ButtonFull text={item.categoryName}  onPress={() => {navigateToArticlePreview(item.categoryID,item.categoryName)}}/>}
-                keyExtractor={item => item.categoryID} //what to put here
+                keyExtractor={item => item.categoryID.toString()} //what to put here
                 scrollEnabled={false}
+                contentContainerStyle={localStyles.flatList} 
             />
             </View>
+            </View>
          <NavBar/> 
+         </SafeAreaView>
         </SafeAreaProvider>      
     ) 
 }

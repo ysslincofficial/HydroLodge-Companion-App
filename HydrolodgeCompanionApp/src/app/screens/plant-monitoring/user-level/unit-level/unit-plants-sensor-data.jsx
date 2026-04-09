@@ -1,6 +1,6 @@
 import NavBar from '@/src/components/nav-bar/nav-bar'
 import { useNavigation, useRouter } from 'expo-router'
-import { View, Text, Button, ScrollView, FlatList, StyleSheet } from 'react-native'
+import { View, Text, Button, ScrollView, FlatList, StyleSheet, useWindowDimensions } from 'react-native'
 import style from '@/src/style'
 import LayerSelectionBar from '@/src/components/layer-selection-bar'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -11,6 +11,7 @@ import { useState, useEffect } from 'react'
 import AddButton from '@/src/components/buttons/add-button'
 import SensorDataItem from '@/src/components/sensor-data-item'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import DeleteButton from '@/src/components/buttons/delete-button'
 
 export default function UnitPlantsSensorData() {
     const insets = useSafeAreaInsets()
@@ -194,11 +195,32 @@ export default function UnitPlantsSensorData() {
         }) // pass id for use in effect
     }
 
+      const height = useWindowDimensions().height;
+      const width = useWindowDimensions().width;
+      const localStyles = StyleSheet.create({
+        layerSelectionBar: {
+          marginBottom: insets.bottom,
+        },
+        plantList: {
+          minHeight: height*0.44,
+          backgroundColor: "#dadada",
+          marginBottom: insets.bottom,
+          padding: 10,
+          borderRadius: 10,
+          marginTop: height*0.02
+        },
+        sensorDataArea: {
+          backgroundColor: "#252525",
+          padding: 15,
+          width: width*0.975,
+          borderRadius: 10,
+        },
+      });
     return (
         <SafeAreaView>
             <NavBar />
-            <ScrollView contentContainerStyle={{alignItems:'center', paddingTop: insets.top, paddingBottom: insets.bottom}}>
-                <Text style ={[style.headerDefault,{marginTop: 50}]}>{lodgeName}</Text>
+            <ScrollView contentContainerStyle={{alignItems:'center', marginTop: insets.top, paddingBottom: insets.top}}>
+                <Text style ={[style.headerDefault,{marginTop: insets.top}]}>{lodgeName}</Text>
                 <LayerSelectionBar onChange={onLayerChange} style={localStyles.layerSelectionBar}/>
                 {/* the flatlist will likely have scrolling disabled, see https://www.w3tutorials.net/blog/error-virtualizedlists-should-never-be-nested-inside-plain-scrollviews-with-the-same-orientation/*/}
                 <FlatList 
@@ -222,27 +244,14 @@ export default function UnitPlantsSensorData() {
                     scrollEnabled={false}
                     style={localStyles.sensorDataArea}
                 />
+                <View style={{flex:1, alignItems: 'flex-end',marginTop:insets.top}}>
+                <View style={localStyles.deleteButtonSection}>
+                    <DeleteButton text="DELETE LODGE" onPress={() => {router.navigate("/screens/plant-monitoring/user-level/user-units")}}/>
+                </View>
+            </View>
             </ScrollView>
                 <NavBar />
         </SafeAreaView>
     )
 }
 
-const localStyles = StyleSheet.create({
-    layerSelectionBar: {
-        margin: 5
-    },
-    plantList: {
-        minHeight: 370,
-        backgroundColor: '#dadada',
-        marginBottom: 10,
-        padding: 10,
-        borderRadius: 10
-    },
-    sensorDataArea: {
-        backgroundColor: "#252525",
-        padding: 15,
-        width: 400,
-        borderRadius: 10
-    }
-})

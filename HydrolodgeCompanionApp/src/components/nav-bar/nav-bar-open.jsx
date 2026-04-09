@@ -30,7 +30,7 @@ export default function NavBarOpen({onClose}){
       navbarOpen: {
         position: "absolute",
         backgroundColor: "#dadada",
-        height: height*0.77,
+        height: height*0.83,
         width: width,
         borderRadius: 10,
         alignSelf: 'center',
@@ -44,8 +44,8 @@ export default function NavBarOpen({onClose}){
         gap: 7,
       },
       menuButton: {
-        padding: width*0.05,
-        paddingTop: width*0.04,
+        padding: width*0.055,
+        paddingTop: width*0.035,
       },
       logOut: {
         paddingTop: height*0.12,
