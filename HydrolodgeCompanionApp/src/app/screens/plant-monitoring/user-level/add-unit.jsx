@@ -48,7 +48,7 @@ export default function AddUnit() {
         </Text>
         <View style={localStyles.lodgeNameInput}>
           <GenericTextInput
-            placeholder="Name your new Lodge"
+            placeholder="Name Your New Lodge"
             style={{ textAlign: "center" }}
           />
         </View>

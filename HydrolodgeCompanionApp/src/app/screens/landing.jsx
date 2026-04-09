@@ -43,9 +43,9 @@ export default function Landing() {
             onPress={() => router.navigate("/screens/articles/articles-home")}
           />
           <LandingPageTile
-            text="Kids Corner"
+            text="Kidz Corner"
             iconName={"child-reaching"}
-            onPress={() => router.navigate("/screens/kids-corner")}
+            onPress={() => router.navigate("/screens/kidz-corner")}
           />
           <LandingPageTile
             text="Events"

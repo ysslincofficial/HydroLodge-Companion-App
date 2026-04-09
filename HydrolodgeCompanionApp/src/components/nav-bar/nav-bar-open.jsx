@@ -87,7 +87,7 @@ export default function NavBarOpen({ onClose }) {
           iconName="book-open"
         />
         <ButtonFullWithIcon
-          text="Upcoming Events Calendar"
+          text="Upcoming Events"
           onPress={() => {
             router.navigate("/screens/events");
             onClose();
@@ -97,7 +97,7 @@ export default function NavBarOpen({ onClose }) {
         <ButtonFullWithIcon
           text="Kidz Corner"
           onPress={() => {
-            router.navigate("/screens/kids-corner");
+            router.navigate("/screens/kidz-corner");
             onClose();
           }}
           iconName="child-reaching"

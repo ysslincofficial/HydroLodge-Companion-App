@@ -93,7 +93,7 @@ export default function NavBarClosed({ onOpen }) {
         </Pressable>
         <Pressable
           onPress={() => {
-            router.navigate("/screens/kids-corner");
+            router.navigate("/screens/kidz-corner");
           }}
         >
           <FontAwesome6
