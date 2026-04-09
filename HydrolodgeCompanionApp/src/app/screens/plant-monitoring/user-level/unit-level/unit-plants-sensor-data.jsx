@@ -1,5 +1,5 @@
 import NavBar from "@/src/components/nav-bar/nav-bar";
-import { useNavigation, useRouter } from "expo-router";
+import { useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import {
   View,
   Text,
@@ -141,6 +141,8 @@ export default function UnitPlantsSensorData() {
    * Sensor data
    */
   const [sensorData, setSensorData] = useState({});
+
+  const { UnitID } = useLocalSearchParams();
 
   /**
    * Set up the sensor data object with additional "ranking" key to set the StopLightBoxes up correctly.
