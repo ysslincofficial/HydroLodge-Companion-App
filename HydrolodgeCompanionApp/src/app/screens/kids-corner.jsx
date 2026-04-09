@@ -1,17 +1,39 @@
 import { useRouter } from 'expo-router'
-import { View, Text, Button,Image } from 'react-native'
+import { View, Text, Button,Image, useWindowDimensions } from 'react-native'
 import NavBar from '@/src/components/nav-bar/nav-bar'
 import styles from '../../style'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
+import { StyleSheet } from 'react-native'
 
 export default function KidsCorner() {
     const router = useRouter()
+    const insets = useSafeAreaInsets();
+    const height = useWindowDimensions().height;
+    const width = useWindowDimensions().width;
+    
+    const localStyles = StyleSheet.create({
+        bodyText:{
+            marginTop: insets.bottom, alignSelf: 'center', fontWeight: 'bold'
+        },
+        image:{
+            marginTop: insets.bottom, 
+            width: width*0.8, 
+            height: height*0.4, 
+            resizeMode:'cover', 
+            alignSelf: 'center',
+            borderColor: 'black',
+            borderWidth: 5}
+    })
     return (
-        <SafeAreaView style={{flex: 1}}>
+        <SafeAreaView>
             <NavBar/>
-            <View style={{marginTop: 100}}>
-            <Text style={{textAlign:'center'}}>Here's a preview of the Kidz Corner page</Text>
-            <Image style={{marginLeft: 5,borderWidth: 2, borderColor: 'black', padding: 20, width: 400, height: 600, resizeMode: 'center',marginBottom: 20}}source={require('../../../assets/images/KC.png')}/>
+            <View style={{marginTop: insets.top}}>
+                <Text style={[styles.headerDefault,{marginTop: insets.top}]}>Kidz Corner</Text>
+                {/* TODO: replace the kidz corner image with a) cropped out title OR b) actual elements */}
+                <Image style={localStyles.image}source={require('../../../assets/images/milky-the-mouse.jpg')}/>
+                <Text style={[styles.headerDefault,{marginTop: insets.bottom}]}>COMING SOON!</Text>
+                <Text style={[styles.bodyText,localStyles.bodyText]}>Text goes here</Text>
+                
         </View>
         </SafeAreaView>
     ) 

@@ -14,9 +14,13 @@ import { _USER_ACCOUNT_ID } from '../../../utils/constants'
 import { getUserAccountID } from '../../../utils/functions'
 import { ActivityIndicator } from 'react-native';
 
-// NOTE: need to have 'react-native-keyboard-controller' package so that the keyboard doesnt cover the input fields when typing
+import { SafeAreaView, useSafeAreaInsets,SafeAreaProvider } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router'
+import { useWindowDimensions } from 'react-native';
+
 
 export default function LoginPage() {
+    const insets = useSafeAreaInsets();
     /**
      * Router for navigation
      */
@@ -85,9 +89,9 @@ export default function LoginPage() {
                 setLoading(false)
             }
         }
-        checkIfLoggedIn()
+      checkIfLoggedIn()
     }, [])
-
+  
     // displays the activity indicator only if the page is still waiting on results from persistent storage
     if (loading) {
         return (
@@ -96,44 +100,46 @@ export default function LoginPage() {
             </View>
         )
     }
-
-    if (loggedIn) {
-        return <Redirect href="/screens/landing" />
-    }
-
-    // full login page
-    return (
-        <SafeAreaView>
-        <View style={{height: '100%', justifyContent: "center", alignItems: "center", backgroundColor: '#F7F5F3'}}>
-        <Text style={styles.headerDefault}>HYDROLODGE {"\n"}COMPANION APP</Text>
-        <Image style={localStyles.logo} source={require('../../../../assets/images/yssl-logo.png')}/>
-        
-        <Text style={styles.fieldNames}> Email:</Text>
-        <EmailTextInput value={email} onChangeText={setEmail} />
-
-        <Text style={styles.fieldNames}>Password:</Text>
-        <PasswordTextInput value={password} onChangeText={setPassword}/>
-        {error && <Text style={styles.errorMessage}>{error}</Text>}
-        <ButtonHalfWidth text="LOG IN" onPress={logIn}/>
-
     
-    <View style={{flexDirection: 'row', alignItems: 'center', gap: 150, backgroundColor: '#F7F5F3',paddingTop: 60, padding: 10}}>
-        <View>
-        <Text style={{color: 'blue', textDecorationLine: 'underline'}}
-              onPress={() => Alert.alert('Forgot password title','This will bring you to a Password Reset Form')}>
-              Forgot Password?
-        </Text>
-        </View>
-        <ButtonQuarterWidth text="REGISTER" onPress={() => router.navigate('/screens/account/registration-page')}/>
-    </View>
-    </View>
-    </SafeAreaView>
-    );
-}
+    if (loggedIn) {
+      return <Redirect href="/screens/landing" />
+    }
+      
+    const height = useWindowDimensions().height;
+    const width = useWindowDimensions().width;
+    const localStyles = StyleSheet.create({
+      logo: {
+        width: width * 0.5,
+        height: height * 0.25,
+      },
+    });
+    
+    return (  
+      <SafeAreaView paddingTop={insets.top}>
+        <View style={{height: '100%', justifyContent: "center", alignItems: "center", backgroundColor: '#F7F5F3'}}>
+          <Text style={styles.headerDefault}>HYDROLODGE {"\n"}COMPANION APP</Text>
+          <Image style={localStyles.logo} source={require('../../../../assets/images/yssl-logo.png')}/>
+                
+          <Text style={styles.fieldNames}> Email:</Text>
+          <EmailTextInput value={email} onChangeText={setEmail} />
 
-const localStyles = StyleSheet.create({
-    logo:{
-        width: 200,
-        height: 200
-    },
-});
+          <Text style={styles.fieldNames}>Password:</Text>
+          <PasswordTextInput value={password} onChangeText={setPassword} />
+          {error && <Text style={styles.errorMessage}>{error}</Text>}
+          <ButtonHalfWidth text="LOG IN" onPress={logIn}/>
+
+        
+          <View style={{flexDirection: 'row', alignItems: 'center', gap: width*0.35, backgroundColor: '#F7F5F3',paddingTop: height*0.15}}>
+            <View>
+              <Text style={{color: 'blue', textDecorationLine: 'underline'}}
+                    onPress={() => Alert.alert('Forgot password title','This will bring you to a Password Reset Form')}
+              >
+                  Forgot Password?
+              </Text>
+            </View>
+            <ButtonQuarterWidth text="REGISTER" onPress={() => router.navigate('/screens/account/registration-page')}/>
+          </View>
+        </View>
+      </SafeAreaView>
+    )
+}

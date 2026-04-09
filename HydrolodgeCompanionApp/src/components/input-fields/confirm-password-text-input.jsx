@@ -7,7 +7,7 @@ import styles from '../../style';
 // Code template pulled from: https://www.geeksforgeeks.org/react-native/create-a-password-validator-using-react-native/
 
 export default function ConfirmPasswordTextInput(){
-const [password, setPassword] = useState('');
+// const [confirmPassword, setConfirmPassword] = useState('');
 
 
 /* Password input field */
@@ -15,8 +15,6 @@ return(<TextInput
     style={styles.input}
     secureTextEntry // Hide input text
     placeholder="Confirm your password"
-    value={password}
-    onChangeText={setPassword} // Update password state on change
 />)
 }
 
