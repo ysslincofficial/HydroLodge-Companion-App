@@ -17,6 +17,8 @@ import { useWindowDimensions } from 'react-native';
 
 
 export default function LoginPage() {
+    const showSkipButton = false
+
     const insets = useSafeAreaInsets();
     /**
      * Router for navigation
@@ -74,8 +76,13 @@ export default function LoginPage() {
             router.replace("/screens/landing")
         }).catch(function (error) {
             console.log("logIn() error")
-            console.log(error.response.data)
-            setError(error.response.data.message)
+            if (error.hasOwnProperty('response')) {
+                console.log(error.response.data)
+                setError(error.response.data.message)   
+            } else { // if the connection times out, there won't be a response.
+                console.log("ERROR: Server cannot be reached")
+                setError("Server cannot be reached!")
+            }
         })
     }
 
@@ -127,6 +134,7 @@ export default function LoginPage() {
           <PasswordTextInput value={password} onChangeText={setPassword} />
           {error && <Text style={styles.errorMessage}>{error}</Text>}
           <ButtonHalfWidth text="LOG IN" onPress={logIn}/>
+          {showSkipButton && <ButtonHalfWidth text="SKIP" onPress={() => {router.replace('/screens/landing')}} />}
 
         
           <View style={{flexDirection: 'row', alignItems: 'center', gap: width*0.35, backgroundColor: '#F7F5F3',paddingTop: height*0.15}}>
