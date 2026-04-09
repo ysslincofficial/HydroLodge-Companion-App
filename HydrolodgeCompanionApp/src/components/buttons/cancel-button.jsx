@@ -1,6 +1,5 @@
-
-import { StyleSheet, TouchableOpacity, Text, View } from 'react-native';
-import styles from '../../style';
+import { StyleSheet, TouchableOpacity, Text, View } from "react-native";
+import styles from "../../style";
 
 export default function CancelButton({ onPress }) {
   return (
@@ -12,6 +11,4 @@ export default function CancelButton({ onPress }) {
   );
 }
 
-const localStyles = StyleSheet.create({
-
-});
+const localStyles = StyleSheet.create({});

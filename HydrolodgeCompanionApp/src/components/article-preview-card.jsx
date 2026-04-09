@@ -1,13 +1,14 @@
-
-import { StyleSheet, TouchableOpacity, Text, View} from 'react-native';
-import styles from '../style';
+import { StyleSheet, TouchableOpacity, Text, View } from "react-native";
+import styles from "../style";
 
 export default function ArticlePreviewCard({ title, bodyText, onPress }) {
   return (
     <TouchableOpacity onPress={onPress}>
-      <View style={[styles.button,localStyles.button]}>
-        <Text style={[styles.headerDefault,{fontSize: 30}]}>{title}</Text>
-        <Text style={[styles.bodyText,localStyles.articleText]}>{bodyText}</Text>
+      <View style={[styles.button, localStyles.button]}>
+        <Text style={[styles.headerDefault, { fontSize: 30 }]}>{title}</Text>
+        <Text style={[styles.bodyText, localStyles.articleText]}>
+          {bodyText}
+        </Text>
       </View>
     </TouchableOpacity>
   );
@@ -18,16 +19,16 @@ const localStyles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 10,
     width: 350,
-    alignItems: 'center'
+    alignItems: "center",
   },
-   icon:{
-    resizeMode: 'center'
+  icon: {
+    resizeMode: "center",
   },
-  articleText:{
-    backgroundColor: '#F7F5F3',
+  articleText: {
+    backgroundColor: "#F7F5F3",
     width: 325,
     borderRadius: 10,
     padding: 15,
-    marginTop: 5
-  }
+    marginTop: 5,
+  },
 });

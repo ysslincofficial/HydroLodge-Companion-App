@@ -1,10 +1,13 @@
-
-
-import { StyleSheet, TouchableOpacity, Text, View, useWindowDimensions } from 'react-native';
-import styles from '../../style';
-import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
+import {
+  StyleSheet,
+  TouchableOpacity,
+  Text,
+  View,
+  useWindowDimensions,
+} from "react-native";
+import styles from "../../style";
+import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function ButtonFullWithIcon({ text, iconName, onPress }) {
   const insets = useSafeAreaInsets();
@@ -13,13 +16,13 @@ export default function ButtonFullWithIcon({ text, iconName, onPress }) {
   // when using global and local styles syntax is style = [styles.button, localStyle.button] (2nd style will override conflicts)
   const localStyles = StyleSheet.create({
     button: {
-      width: width*.93,
-      height: height*0.07,
+      width: width * 0.93,
+      height: height * 0.07,
       flexDirection: "row",
       justifyContent: "flex-start",
       alignItems: "center",
       margin: 5,
-      alignSelf: 'center'
+      alignSelf: "center",
     },
     buttonText: {
       flex: 1,
@@ -42,5 +45,3 @@ export default function ButtonFullWithIcon({ text, iconName, onPress }) {
     </TouchableOpacity>
   );
 }
-
-

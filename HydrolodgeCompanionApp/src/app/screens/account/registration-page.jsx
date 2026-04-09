@@ -1,20 +1,23 @@
-import { useState } from 'react';
-import { View, Text, TextInput, StyleSheet, ScrollView} from 'react-native';
-import ButtonDefault from '@/src/components/buttons/button-default';
-import styles from '../../../style'
-import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
-import { usePathname, useRouter } from 'expo-router';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useWindowDimensions } from 'react-native';
-import api from '../../../api/client'
+import { useState } from "react";
+import { View, Text, TextInput, StyleSheet, ScrollView } from "react-native";
+import ButtonDefault from "@/src/components/buttons/button-default";
+import styles from "../../../style";
+import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
+import { usePathname, useRouter } from "expo-router";
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
+import { useWindowDimensions } from "react-native";
+import api from "../../../api/client";
 
-// Code adapted from template at: https://www.geeksforgeeks.org/react-native/create-a-password-validator-using-react-native/ 
+// Code adapted from template at: https://www.geeksforgeeks.org/react-native/create-a-password-validator-using-react-native/
 
 export default function RegistrationPage() {
   /**
    * Router for navigation
    */
-  const router = useRouter()
+  const router = useRouter();
   /**
    * Gets the current pathname
    */
@@ -35,26 +38,26 @@ export default function RegistrationPage() {
   /**
    * State variable to store password
    */
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState("");
   /**
    * State variable to store the confirm password field
    */
-  const [confirmPassword, setconfirmPassword] = useState('');
+  const [confirmPassword, setconfirmPassword] = useState("");
   /**
    * State variable, disables button if waiting on async call
    */
-  const [isWaiting, setIsWaiting] = useState(false)
+  const [isWaiting, setIsWaiting] = useState(false);
   /**
    * State variable to display errors
    */
-  const [error, setError] = useState(null)
+  const [error, setError] = useState(null);
 
   /**
    * Function to evaluate password strength
    */
   const getPasswordStrength = (password) => {
     const conditions = [
-      /(?=.{8,15}$)/,  //should check for 8 to 15 chars
+      /(?=.{8,15}$)/, //should check for 8 to 15 chars
       /\d/, // has digit
       /[a-z]/, // has lowercase
       /[A-Z]/, // has uppercase
@@ -66,25 +69,29 @@ export default function RegistrationPage() {
     const passed = conditions.filter((regex) => regex.test(password));
 
     // conditions get added when the conditions arent met
-    const suggestions = []
+    const suggestions = [];
 
     // Eight to Twelve Chars
-      if (!/(?=.{8,15}$)/.test(password)) suggestions.push('Minimum of Eight Characters');
+    if (!/(?=.{8,15}$)/.test(password))
+      suggestions.push("Minimum of Eight Characters");
 
     // Add suggestion if password lacks a least one number
-      if (!/\d/.test(password)) suggestions.push('Add at least one number(0-9)');
+    if (!/\d/.test(password)) suggestions.push("Add at least one number(0-9)");
 
     // Add suggestion if password lacks a lowercase letter
-      if (!/[a-z]/.test(password)) suggestions.push('Add a lowercase letter (a-z)');
+    if (!/[a-z]/.test(password))
+      suggestions.push("Add a lowercase letter (a-z)");
 
     // Add suggestion if password lacks an uppercase letter
-      if (!/[A-Z]/.test(password)) suggestions.push("'Add an uppercase letter (A-Z)'");
+    if (!/[A-Z]/.test(password))
+      suggestions.push("'Add an uppercase letter (A-Z)'");
 
     // Add suggestion if password lacks a special character
-      if (!/[@#$%^&*!.,]/.test(password)) suggestions.push('Add a special character (@#$%^&*!)');
+    if (!/[@#$%^&*!.,]/.test(password))
+      suggestions.push("Add a special character (@#$%^&*!)");
 
     // Add suggestion if password contains whitespace
-      if (!/^\S+$/.test(password)) suggestions.push('Remove any whitespace');
+    if (!/^\S+$/.test(password)) suggestions.push("Remove any whitespace");
 
     // Number of conditions passed
     const strength = passed.length;
@@ -95,12 +102,12 @@ export default function RegistrationPage() {
       suggestions,
       label:
         strength === 6
-          ? 'Strong'
+          ? "Strong"
           : strength >= 4
-          ? 'Medium'
-          : strength > 0
-          ? 'Weak'
-          : 'Very Weak',
+            ? "Medium"
+            : strength > 0
+              ? "Weak"
+              : "Very Weak",
     };
   };
 
@@ -112,14 +119,14 @@ export default function RegistrationPage() {
    */
   const getColor = () => {
     switch (label) {
-      case 'Strong':
-        return 'green';
-      case 'Medium':
-        return 'orange';
-      case 'Weak':
-        return 'red';
+      case "Strong":
+        return "green";
+      case "Medium":
+        return "orange";
+      case "Weak":
+        return "red";
       default:
-        return 'gray'; // Gray for very weak or default
+        return "gray"; // Gray for very weak or default
     }
   };
 
@@ -129,46 +136,60 @@ export default function RegistrationPage() {
    * to log in.
    */
   const Register = async () => {
-    console.log("register()")
-    setIsWaiting(true)
-    api.post("/HydroLodge/newUser",
-      {
-        "FirstName": firstName,
-        "LastName": lastName,
-        "EmailAddress": email,
-        "AccountPassword": password
-      }
-    ).then(async function (response) { // handle 200s 
-      console.log("register() response")
-      console.log(response.data)
-      router.dismiss()
-    }).catch(function (error) { // handle error reponses
-      console.log("register() error")
-      if (error.hasOwnProperty('response')) {
-          console.log(error.response.data)
-          setError(error.response.data.message)
-      } else { // if the connection times out, there won't be a response.
-          console.log("ERROR: Server cannot be reached")
-          setError("Server cannot be reached!")
-      }
-    }).finally(function () {
-      setIsWaiting(false)
-    })
+    console.log("register()");
+    setIsWaiting(true);
+    api
+      .post("/HydroLodge/newUser", {
+        FirstName: firstName,
+        LastName: lastName,
+        EmailAddress: email,
+        AccountPassword: password,
+      })
+      .then(async function (response) {
+        // handle 200s
+        console.log("register() response");
+        console.log(response.data);
+        router.dismiss();
+      })
+      .catch(function (error) {
+        // handle error reponses
+        console.log("register() error");
+        if (error.hasOwnProperty("response")) {
+          console.log(error.response.data);
+          setError(error.response.data.message);
+        } else {
+          // if the connection times out, there won't be a response.
+          console.log("ERROR: Server cannot be reached");
+          setError("Server cannot be reached!");
+        }
+      })
+      .finally(function () {
+        setIsWaiting(false);
+      });
   };
 
   //Booleans to for error handling and disable state for Register button
-  const invalidFirstName = (firstName.length<2 || (!/\d/,/[@#$%^&*!.,]/.test(firstName)));
+  const invalidFirstName =
+    firstName.length < 2 || (!/\d/, /[@#$%^&*!.,]/.test(firstName));
 
-  const invalidLastName = (lastName.length<2 || (!/\d/,/[@#$%^&*!.,]/.test(lastName)));
+  const invalidLastName =
+    lastName.length < 2 || (!/\d/, /[@#$%^&*!.,]/.test(lastName));
 
-  const invalidEmail = (email.length > 0 && (!/\S+@\S+\.\S+/.test(email)));
+  const invalidEmail = email.length > 0 && !/\S+@\S+\.\S+/.test(email);
 
-  const invalidPwd = !(password.length > 0 && suggestions.length==0);
+  const invalidPwd = !(password.length > 0 && suggestions.length == 0);
 
-  const passwordsDoNotMatch =  !(confirmPassword.length>0 && password === confirmPassword);
+  const passwordsDoNotMatch = !(
+    confirmPassword.length > 0 && password === confirmPassword
+  );
 
   //manages the disabled state of the Register button
-  const anyInvalid = (invalidPwd || invalidEmail || invalidFirstName || invalidLastName || passwordsDoNotMatch);
+  const anyInvalid =
+    invalidPwd ||
+    invalidEmail ||
+    invalidFirstName ||
+    invalidLastName ||
+    passwordsDoNotMatch;
 
   const height = useWindowDimensions().height;
   const width = useWindowDimensions().width;
@@ -235,62 +256,133 @@ export default function RegistrationPage() {
 
   // Render UI
   return (
-    <SafeAreaView style={{flex:1}}>
+    <SafeAreaView style={{ flex: 1 }}>
       <View>
-          {pathname !== '/screens/landing' && (
-              <FontAwesome6 name="arrow-left" size={40} color="black" style={localStyles.backButton} onPress={router.back}/>)
-          }
+        {pathname !== "/screens/landing" && (
+          <FontAwesome6
+            name="arrow-left"
+            size={40}
+            color="black"
+            style={localStyles.backButton}
+            onPress={router.back}
+          />
+        )}
       </View>
 
       <View style={localStyles.container}>
-      <Text style={styles.headerDefault}>ACCOUNT REGISTRATION</Text>
+        <Text style={styles.headerDefault}>ACCOUNT REGISTRATION</Text>
 
-      <Text style={styles.fieldNames}>First Name:</Text>
-        <TextInput value={firstName} onChangeText={setFirstName} placeholder= "First Name" style={localStyles.input}/>
-          {invalidFirstName && firstName.length>0 && (<Text style = {[styles.errorMessage,{marginTop: -10, marginBottom: 10}]}>Invalid First Name</Text>)}
+        <Text style={styles.fieldNames}>First Name:</Text>
+        <TextInput
+          value={firstName}
+          onChangeText={setFirstName}
+          placeholder="First Name"
+          style={localStyles.input}
+        />
+        {invalidFirstName && firstName.length > 0 && (
+          <Text
+            style={[styles.errorMessage, { marginTop: -10, marginBottom: 10 }]}
+          >
+            Invalid First Name
+          </Text>
+        )}
 
-      <Text style={styles.fieldNames}> Last Name:</Text>  
-        <TextInput value={lastName} onChangeText={setLastName} placeholder= "Last Name" style={localStyles.input}/>
-          {invalidLastName && lastName.length>0 && (<Text style = {[styles.errorMessage,{marginTop: -10, marginBottom: 10}]}>Invalid Last Name</Text>)}
+        <Text style={styles.fieldNames}> Last Name:</Text>
+        <TextInput
+          value={lastName}
+          onChangeText={setLastName}
+          placeholder="Last Name"
+          style={localStyles.input}
+        />
+        {invalidLastName && lastName.length > 0 && (
+          <Text
+            style={[styles.errorMessage, { marginTop: -10, marginBottom: 10 }]}
+          >
+            Invalid Last Name
+          </Text>
+        )}
 
-      <Text style={styles.fieldNames}> Email:</Text>
-        <TextInput value={email} onChangeText={setEmail} placeholder='Enter email Address' inputMode='EmailTextInput' style={localStyles.input}/>
-          {invalidEmail && (<Text style = {[styles.errorMessage,{marginTop: -10, marginBottom: 10}]}>Email address invalid</Text>)}
+        <Text style={styles.fieldNames}> Email:</Text>
+        <TextInput
+          value={email}
+          onChangeText={setEmail}
+          placeholder="Enter email Address"
+          inputMode="EmailTextInput"
+          style={localStyles.input}
+        />
+        {invalidEmail && (
+          <Text
+            style={[styles.errorMessage, { marginTop: -10, marginBottom: 10 }]}
+          >
+            Email address invalid
+          </Text>
+        )}
 
-      <Text style={styles.fieldNames}> Password: </Text>
-        <TextInput style={styles.input} 
+        <Text style={styles.fieldNames}> Password: </Text>
+        <TextInput
+          style={styles.input}
           secureTextEntry // Hide input text
           placeholder="Enter your password"
           value={password}
           onChangeText={setPassword} // Update password state on change
         />
 
-      <Text style={styles.fieldNames}> Confirm Password:</Text>
-        <TextInput value={confirmPassword} onChangeText={setconfirmPassword} placeholder='Confirm Password' secureTextEntry style={localStyles.input} />
-          {passwordsDoNotMatch && confirmPassword.length>0 && (<Text style = {[styles.errorMessage,{marginTop: -10, marginBottom: 10}]}>Confirmation Password Does Not Match Password</Text>)}
+        <Text style={styles.fieldNames}> Confirm Password:</Text>
+        <TextInput
+          value={confirmPassword}
+          onChangeText={setconfirmPassword}
+          placeholder="Confirm Password"
+          secureTextEntry
+          style={localStyles.input}
+        />
+        {passwordsDoNotMatch && confirmPassword.length > 0 && (
+          <Text
+            style={[styles.errorMessage, { marginTop: -10, marginBottom: 10 }]}
+          >
+            Confirmation Password Does Not Match Password
+          </Text>
+        )}
 
-      {/* Strength meter bar */}
-      <View style={[localStyles.strengthMeter,{backgroundColor: getColor(), width: `${(score / 5) * 95}%`}]}/>
+        {/* Strength meter bar */}
+        <View
+          style={[
+            localStyles.strengthMeter,
+            { backgroundColor: getColor(), width: `${(score / 5) * 95}%` },
+          ]}
+        />
 
-      {/* Strength label */}
-      {password!=="" && <Text style={[localStyles.label, { color: getColor() }]}> Strength: {label} </Text>}
+        {/* Strength label */}
+        {password !== "" && (
+          <Text style={[localStyles.label, { color: getColor() }]}>
+            {" "}
+            Strength: {label}{" "}
+          </Text>
+        )}
 
-
-      {/* Suggestions box */}
-      {invalidPwd && password.length>0 && <View style={localStyles.suggestionBox} pointerEvents='none' >
-          <Text style={localStyles.suggestionTitle}>Password Requirements:</Text>
-          {/* List each suggestion */}
-          {suggestions.map((s, index) => (
-            <Text key={index} style={localStyles.suggestionText}>• {s}</Text>
-          ))}
-        </View>}
+        {/* Suggestions box */}
+        {invalidPwd && password.length > 0 && (
+          <View style={localStyles.suggestionBox} pointerEvents="none">
+            <Text style={localStyles.suggestionTitle}>
+              Password Requirements:
+            </Text>
+            {/* List each suggestion */}
+            {suggestions.map((s, index) => (
+              <Text key={index} style={localStyles.suggestionText}>
+                • {s}
+              </Text>
+            ))}
+          </View>
+        )}
       </View>
       <View style={[localStyles.registerContainer]}>
         {/* Register Button only enabled once password criteria met and passwords match */}
-      {error && <Text style={styles.errorMessage}>{error}</Text>}
-      <ButtonDefault  text="REGISTER" onPress={Register} disabled={anyInvalid || isWaiting}/>
+        {error && <Text style={styles.errorMessage}>{error}</Text>}
+        <ButtonDefault
+          text="REGISTER"
+          onPress={Register}
+          disabled={anyInvalid || isWaiting}
+        />
       </View>
-    
     </SafeAreaView>
   );
 }
