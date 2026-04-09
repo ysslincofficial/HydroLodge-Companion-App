@@ -1,28 +1,53 @@
 import { useState } from 'react';
-import {  View, Text, TextInput, StyleSheet, ScrollView} from 'react-native';
+import { View, Text, TextInput, StyleSheet, ScrollView} from 'react-native';
 import ButtonDefault from '@/src/components/buttons/button-default';
 import styles from '../../../style'
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import { usePathname, useRouter } from 'expo-router';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useWindowDimensions } from 'react-native';
-
+import api from '../../../api/client'
 
 // Code adapted from template at: https://www.geeksforgeeks.org/react-native/create-a-password-validator-using-react-native/ 
 
-
 export default function RegistrationPage() {
-
+  /**
+   * Router for navigation
+   */
   const router = useRouter()
+  /**
+   * Gets the current pathname
+   */
   const pathname = usePathname();
 
+  /**
+   * State variable to store first name
+   */
   const [firstName, setFirstName] = useState("");
+  /**
+   * State variable to store last name
+   */
   const [lastName, setLastName] = useState("");
+  /**
+   * State variable to store email
+   */
   const [email, setEmail] = useState("");
+  /**
+   * State variable to store password
+   */
   const [password, setPassword] = useState('');
+  /**
+   * State variable to store the confirm password field
+   */
   const [confirmPassword, setconfirmPassword] = useState('');
-  
-
+  /**
+   * State variable, disables button if waiting on async call
+   */
+  const [isWaiting, setIsWaiting] = useState(false)
+  /**
+   * State variable to display errors
+   */
+  const [error, setError] = useState(null)
 
   /**
    * Function to evaluate password strength
@@ -98,29 +123,37 @@ export default function RegistrationPage() {
     }
   };
 
-
-
   /**
-   * Backend integration function
-   * @param {*} e 
+   * Use axios to make a request to the API to create a new user.
+   * If a 200 is returned, the user is returned back to the log in page
+   * to log in.
    */
-  const Register = async (e) => {
-    e.preventDefault();
-    const dataToSend = [firstName, lastName, email, password];
-
-    try {
-      const response = await fetch('API ENDPOINT HERE', {
-      method: 'POST',
-      headers: {
-      'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ myDataArray: dataToSend }),});
-      const result = await response.json();
-      console.log("Success:", result);
-    } 
-    catch (error) {
-      console.error("couldn't send data:", error);
-    }
+  const Register = async () => {
+    console.log("register()")
+    setIsWaiting(true)
+    api.post("/HydroLodge/newUser",
+      {
+        "FirstName": firstName,
+        "LastName": lastName,
+        "EmailAddress": email,
+        "AccountPassword": password
+      }
+    ).then(async function (response) { // handle 200s 
+      console.log("register() response")
+      console.log(response.data)
+      router.dismiss()
+    }).catch(function (error) { // handle error reponses
+      console.log("register() error")
+      if (error.hasOwnProperty('response')) {
+          console.log(error.response.data)
+          setError(error.response.data.message)
+      } else { // if the connection times out, there won't be a response.
+          console.log("ERROR: Server cannot be reached")
+          setError("Server cannot be reached!")
+      }
+    }).finally(function () {
+      setIsWaiting(false)
+    })
   };
 
   //Booleans to for error handling and disable state for Register button
@@ -137,68 +170,68 @@ export default function RegistrationPage() {
   //manages the disabled state of the Register button
   const anyInvalid = (invalidPwd || invalidEmail || invalidFirstName || invalidLastName || passwordsDoNotMatch);
 
-      const height = useWindowDimensions().height;
-      const width = useWindowDimensions().width;
-      const localStyles = StyleSheet.create({
-        container: {
-          // flex: 1,
-          marginTop: 20,
-          justifyContent: "center",
-          alignItems: "center",
-          backgroundColor: "#F7F5F3",
-        },
-        input: {
-          borderWidth: 1,
-          padding: 12,
-          fontSize: 16,
-          borderRadius: 8,
-          borderColor: "#ddd",
-          marginBottom: 16,
-          backgroundColor: "#fff",
-          width: 350,
-        },
-        strengthMeter: {
-          height: 8, // Height of meter bar
-          borderRadius: 4, // Rounded corners
-          marginBottom: 8, // Space below meter
-        },
-        label: {
-          fontSize: 16, // Font size
-          marginBottom: 12, // Space below label
-          fontWeight: "600", // Semi-bold text
-        },
-        suggestionBox: {
-          backgroundColor: "#fff", // White background
-          padding: 12, // Padding inside box
-          borderRadius: 8, // Rounded corners
-          borderColor: "#eee", // Border color
-          borderWidth: 1, // Border thickness
-        },
-        suggestionTitle: {
-          fontWeight: "bold", // Bold text
-          marginBottom: 6, // Space below title
-          color: "#333", // Dark text color
-          textAlign: "center",
-        },
-        suggestionText: {
-          color: "#f83535", // Slightly lighter text color
-          fontSize: 14, // Font size
-        },
-        backButton: {
-          width: 50,
-          paddingLeft: 18,
-        },
-        registerContainer: {
-          // flex: 1,
-          position: "absolute",
-          bottom: 0,
-          left: 0,
-          right: 0,
-          alignItems: "center",
-          marginBottom: 50,
-          backgroundColor: "#F7F5F3",
-        },
-      });
+  const height = useWindowDimensions().height;
+  const width = useWindowDimensions().width;
+  const localStyles = StyleSheet.create({
+    container: {
+      // flex: 1,
+      marginTop: 20,
+      justifyContent: "center",
+      alignItems: "center",
+      backgroundColor: "#F7F5F3",
+    },
+    input: {
+      borderWidth: 1,
+      padding: 12,
+      fontSize: 16,
+      borderRadius: 8,
+      borderColor: "#ddd",
+      marginBottom: 16,
+      backgroundColor: "#fff",
+      width: 350,
+    },
+    strengthMeter: {
+      height: 8, // Height of meter bar
+      borderRadius: 4, // Rounded corners
+      marginBottom: 8, // Space below meter
+    },
+    label: {
+      fontSize: 16, // Font size
+      marginBottom: 12, // Space below label
+      fontWeight: "600", // Semi-bold text
+    },
+    suggestionBox: {
+      backgroundColor: "#fff", // White background
+      padding: 12, // Padding inside box
+      borderRadius: 8, // Rounded corners
+      borderColor: "#eee", // Border color
+      borderWidth: 1, // Border thickness
+    },
+    suggestionTitle: {
+      fontWeight: "bold", // Bold text
+      marginBottom: 6, // Space below title
+      color: "#333", // Dark text color
+      textAlign: "center",
+    },
+    suggestionText: {
+      color: "#f83535", // Slightly lighter text color
+      fontSize: 14, // Font size
+    },
+    backButton: {
+      width: 50,
+      paddingLeft: 18,
+    },
+    registerContainer: {
+      // flex: 1,
+      position: "absolute",
+      bottom: 0,
+      left: 0,
+      right: 0,
+      alignItems: "center",
+      marginBottom: 50,
+      backgroundColor: "#F7F5F3",
+    },
+  });
 
   // Render UI
   return (
@@ -254,13 +287,10 @@ export default function RegistrationPage() {
       </View>
       <View style={[localStyles.registerContainer]}>
         {/* Register Button only enabled once password criteria met and passwords match */}
-      <ButtonDefault  text="REGISTER" onPress={() => router.navigate('/screens/account/login-page')} disabled={anyInvalid}/>
+      {error && <Text style={styles.errorMessage}>{error}</Text>}
+      <ButtonDefault  text="REGISTER" onPress={Register} disabled={anyInvalid || isWaiting}/>
       </View>
     
     </SafeAreaView>
   );
 }
-
-// Styles for the components
-
-

@@ -37,6 +37,20 @@ export default StyleSheet.create({
         elevation: 1,
         width: 150
     },
+    disabledButton: {
+        borderRadius: 10,
+        borderColor: '#BEBEBE',
+        borderWidth: 3,
+        paddingVertical: 10,
+        paddingHorizontal: 15,
+        backgroundColor: '#858585',
+        shadowColor: 'black',
+        shadowOffset: {width: 2, height: 2},
+        shadowRadius: 15,
+        shadowOpacity: 1,
+        elevation: 1,
+        width: 150
+    },
     buttonText: {
         color: '#252525',
         fontWeight: 'bold',

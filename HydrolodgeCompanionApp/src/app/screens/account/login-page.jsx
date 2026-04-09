@@ -44,6 +44,10 @@ export default function LoginPage() {
      * State variable to display errors
      */
     const [error, setError] = useState(null);
+    /**
+     * State variable, disables button if waiting on async call
+     */
+    const [isWaiting, setIsWaiting] = useState(false)
 
     /**
      * Hooks for styling purposes
@@ -64,25 +68,29 @@ export default function LoginPage() {
      */
     const logIn = async () => {
         console.log("logIn()")
+        setIsWaiting(true)
         api.post("/HydroLodge/Login",
             {
                 "EmailAddress": email,
                 "AccountPassword": password
             }
-        ).then(async function (response) {
+        ).then(async function (response) { // handle 200s
             console.log(response.data)
             AsyncStorage.setItem(_USER_ACCOUNT_ID, String(response.data.UserAccountID))
             console.log('Saved UserAccountID')
             router.replace("/screens/landing")
-        }).catch(function (error) {
+        }).catch(function (error) { // handle error responses
             console.log("logIn() error")
             if (error.hasOwnProperty('response')) {
                 console.log(error.response.data)
-                setError(error.response.data.message)   
+                setError(error.response.data.message)
             } else { // if the connection times out, there won't be a response.
                 console.log("ERROR: Server cannot be reached")
                 setError("Server cannot be reached!")
+                
             }
+        }).finally(function () {
+            setIsWaiting(false)
         })
     }
 
@@ -133,7 +141,7 @@ export default function LoginPage() {
           <Text style={styles.fieldNames}>Password:</Text>
           <PasswordTextInput value={password} onChangeText={setPassword} />
           {error && <Text style={styles.errorMessage}>{error}</Text>}
-          <ButtonHalfWidth text="LOG IN" onPress={logIn}/>
+          <ButtonHalfWidth text="LOG IN" onPress={logIn} disabled={isWaiting}/>
           {showSkipButton && <ButtonHalfWidth text="SKIP" onPress={() => {router.replace('/screens/landing')}} />}
 
         
