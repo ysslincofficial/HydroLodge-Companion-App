@@ -18,7 +18,7 @@ export default function ButtonFull({ text, onPress }) {
     button: {
       width: width * 0.93,
       height: height * 0.07,
-      // marginVertical: 20,
+      margin: 5,
       alignItems: "center",
       justifyContent: "center",
     },

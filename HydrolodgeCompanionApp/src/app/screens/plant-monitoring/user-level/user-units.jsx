@@ -6,6 +6,7 @@ import {
   Button,
   StyleSheet,
   useWindowDimensions,
+  FlatList
 } from "react-native";
 import {
   SafeAreaView,
@@ -14,27 +15,87 @@ import {
 import style from "@/src/style";
 import ButtonFull from "@/src/components/buttons/button-full-width";
 import AddButton from "@/src/components/buttons/add-button";
-import { FlatList } from "react-native";
+import { useEffect, useState } from "react";
+import api from "@/src/api/client";
+import { _USER_ACCOUNT_ID } from "../../../../utils/constants";
+import { getUserAccountID } from "../../../../utils/functions";
 
 export default function UserUnits() {
-  const router = useRouter();
-  const insets = useSafeAreaInsets();
-  const height = useWindowDimensions().height;
-  const width = useWindowDimensions().width;
+  /**
+   * Used to route between screens
+   */
+  const router = useRouter()
+  /**
+   * Used for styling
+   */
+  const insets = useSafeAreaInsets()
+  const height = useWindowDimensions().height
+  const width = useWindowDimensions().width
   const localStyles = StyleSheet.create({
-    lodgeList: {
+    lodgeListContainer: {
       minHeight: height * 0.6,
       backgroundColor: "#dadada",
       marginBottom: insets.bottom,
       padding: 10,
       borderRadius: 10,
       marginTop: insets.top,
-      flexDirection: "column",
-      justifyContent: "flex-start",
       alignItems: "center",
-      gap: height * 0.03,
     },
   });
+
+  /**
+   * State variable to track the list of units the user has
+   */
+  const [units, setUnits] = useState([])
+
+  /**
+   * This effect runs once on the first render to retrieve an
+   * array of units associated with the userAccountID value
+   * that was saved when logging in. Once retrieved, it sets the
+   * array to the units state variable for the FlatList to render
+   */
+  useEffect(() => {
+    console.log("EFFECT: Get user units")
+    async function getUserUnits() {
+      try {
+        const UserAccountID = await getUserAccountID()
+        if (UserAccountID !== null) {
+          const url = '/HydroLodge/GetUserUnits/' + UserAccountID
+          api.get(url
+          ).then(async function (response) { // handle 200s
+            setUnits(response.data)
+          }).catch(function (error) { // handle error responses
+            console.log("EFFECT: Get user units error")
+            if (error.hasOwnProperty("response")) {
+              console.log(error.response.data)
+            } else {
+              console.log("ERROR: Server cannot be reached")
+            }
+          })
+        } else {
+          console.log("ERROR: Can't find user account ID")
+        }
+      } catch (error) {
+        console.log(error)
+      }
+    }
+    getUserUnits()
+  }, [])
+  
+  /**
+   * Callback for navigation. Includes the selected unit ID, can be accessed in 
+   * target screen using localSearchParams().
+   * @param {Number} id UnitID of the selected unit
+   */
+  const navigateToUnitView = (id) => {
+    router.navigate({
+      pathname: "/screens/plant-monitoring/user-level/unit-level/unit-plants-sensor-data",
+      params: {
+        UnitID: id
+      }
+    })
+  }
+
   return (
     <SafeAreaView>
       <NavBar />
@@ -47,55 +108,27 @@ export default function UserUnits() {
         >
           User Lodges
         </Text>
-        {/* TODO: (?) change this list into a flatlist? */}
-        <View style={localStyles.lodgeList}>
-          <ButtonFull
-            text="Lodge 1"
-            onPress={() =>
-              router.navigate(
-                "/screens/plant-monitoring/user-level/unit-level/unit-plants-sensor-data",
-              )
+        <View style={localStyles.lodgeListContainer}>
+          <FlatList 
+            data={units}
+            renderItem={({item}) => (
+              <ButtonFull 
+                text={item.UnitName} 
+                onPress={() => {navigateToUnitView(item.UnitID)}} 
+              />
+            )}
+            keyExtractor={(item) => item.UnitID}
+            ListFooterComponent={
+              <AddButton 
+                onPress={() => {
+                  router.navigate('/screens/plant-monitoring/user-level/add-unit')
+                }}
+              />
             }
-          />
-          <ButtonFull
-            text="Lodge 2"
-            onPress={() =>
-              router.navigate(
-                "/screens/plant-monitoring/user-level/unit-level/unit-plants-sensor-data",
-              )
-            }
-          />
-          <ButtonFull
-            text="Lodge 3"
-            onPress={() =>
-              router.navigate(
-                "/screens/plant-monitoring/user-level/unit-level/unit-plants-sensor-data",
-              )
-            }
-          />
-          <ButtonFull
-            text="Kitchen Lodge"
-            onPress={() =>
-              router.navigate(
-                "/screens/plant-monitoring/user-level/unit-level/unit-plants-sensor-data",
-              )
-            }
-          />
-          <ButtonFull
-            text="Lodge 4"
-            onPress={() =>
-              router.navigate(
-                "/screens/plant-monitoring/user-level/unit-level/unit-plants-sensor-data",
-              )
-            }
-          />
-          <AddButton
-            onPress={() =>
-              router.navigate("/screens/plant-monitoring/user-level/add-unit")
-            }
+            style={localStyles.lodgeList}
           />
         </View>
       </View>
     </SafeAreaView>
-  );
+  )
 }
