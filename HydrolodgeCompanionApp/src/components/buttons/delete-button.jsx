@@ -1,12 +1,11 @@
-
-import { StyleSheet, TouchableOpacity, Text, View } from 'react-native';
-import styles from '../../style';
+import { StyleSheet, TouchableOpacity, Text, View } from "react-native";
+import styles from "../../style";
 
 export default function DeleteButton({ text, onPress }) {
   return (
     <TouchableOpacity onPress={onPress}>
-      <View style={[styles.button,localStyles.button]}>
-        <Text style={[styles.buttonText,localStyles.buttonText]}>{text}</Text>
+      <View style={[styles.button, localStyles.button]}>
+        <Text style={[styles.buttonText, localStyles.buttonText]}>{text}</Text>
       </View>
     </TouchableOpacity>
   );
@@ -14,9 +13,9 @@ export default function DeleteButton({ text, onPress }) {
 
 const localStyles = StyleSheet.create({
   button: {
-    backgroundColor: 'red',
+    backgroundColor: "red",
   },
-  buttonText:{
-    color: 'white'
-  }
+  buttonText: {
+    color: "white",
+  },
 });

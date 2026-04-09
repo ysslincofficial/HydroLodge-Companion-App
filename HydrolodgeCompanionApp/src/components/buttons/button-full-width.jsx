@@ -1,8 +1,12 @@
-
-import { StyleSheet, TouchableOpacity, Text, View, useWindowDimensions } from 'react-native';
-import styles from '../../style';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
+import {
+  StyleSheet,
+  TouchableOpacity,
+  Text,
+  View,
+  useWindowDimensions,
+} from "react-native";
+import styles from "../../style";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function ButtonFull({ text, onPress }) {
   const insets = useSafeAreaInsets();
@@ -12,8 +16,8 @@ export default function ButtonFull({ text, onPress }) {
   // when using global and local styles syntax is style = [styles.button, localStyle.button] (2nd style will override conflicts)
   const localStyles = StyleSheet.create({
     button: {
-      width: width*.93,
-      height: height*.07,
+      width: width * 0.93,
+      height: height * 0.07,
       // marginVertical: 20,
       alignItems: "center",
       justifyContent: "center",
