@@ -57,12 +57,6 @@ export default function LoginPage() {
    */
   const height = useWindowDimensions().height;
   const width = useWindowDimensions().width;
-  const localStyles = StyleSheet.create({
-    logo: {
-      width: width * 0.5,
-      height: height * 0.25,
-    },
-  });
 
   /**
    * Uses axios to make a request to the API to validate credentials.
@@ -139,11 +133,19 @@ export default function LoginPage() {
     return <Redirect href="/screens/landing" />;
   }
 
+  const localStyles = StyleSheet.create({
+      logo: {
+        width: width * 0.5,
+        height: height * 0.25,
+        resizeMode: 'center'
+      },
+  });
+
   return (
     <SafeAreaView style={{ paddingTop: insets.top }}>
       <View
         style={{
-          height: "100%",
+          marginTop: insets.top,
           justifyContent: "center",
           alignItems: "center",
           backgroundColor: "#F7F5F3",
@@ -152,7 +154,7 @@ export default function LoginPage() {
         <Text style={styles.headerDefault}>HYDROLODGE {"\n"}COMPANION APP</Text>
         <Image
           style={localStyles.logo}
-          source={require("../../../../assets/images/yssl-logo.png")}
+          source={require("../../../../assets/images/YSSL-logo-lg.png")}
         />
 
         <Text style={styles.fieldNames}> Email:</Text>
