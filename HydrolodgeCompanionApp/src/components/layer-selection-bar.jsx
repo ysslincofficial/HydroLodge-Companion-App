@@ -1,19 +1,17 @@
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
-import { useState } from 'react';
-import styles from '../style';
-
-
+import { StyleSheet, Text, View, TouchableOpacity } from "react-native";
+import { useState } from "react";
+import styles from "../style";
 
 //TODO: do we want 'Tap' for level or should it be a true slider bar? (alot more complex)
 //TODO: clean up code so its easier to read/fix instead of straight from chatGPT
 
 export default function LayerSelectionBar({ initialStage = 0, onChange }) {
-  const stages = ['Top', 'Middle', 'Bottom'];
-  
+  const stages = ["Top", "Middle", "Bottom"];
+
   const [currentIndex, setCurrentIndex] = useState(
-    typeof initialStage === 'number'
+    typeof initialStage === "number"
       ? initialStage
-      : stages.indexOf(initialStage)
+      : stages.indexOf(initialStage),
   );
 
   const handlePress = (index) => {
@@ -41,7 +39,7 @@ export default function LayerSelectionBar({ initialStage = 0, onChange }) {
               styles.buttonText,
               {
                 color: index === currentIndex ? "#252525" : "#F7F5F3",
-                textAlign: 'center',
+                textAlign: "center",
               },
             ]}
           >
@@ -58,16 +56,16 @@ const localStyles = StyleSheet.create({
     paddingVertical: 5,
     paddingHorizontal: 15,
     width: 250,
-    backgroundColor: '#252525',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    backgroundColor: "#252525",
+    flexDirection: "row",
+    justifyContent: "space-between",
   },
   stage: {
     paddingVertical: 10,
     width: 80,
     marginTop: -8,
     marginBottom: -8,
-    textAlign: 'center',
+    textAlign: "center",
     borderTopLeftRadius: 10,
     borderBottomLeftRadius: 10,
     borderTopRightRadius: 10,
@@ -77,6 +75,6 @@ const localStyles = StyleSheet.create({
     marginLeft: -18,
   },
   last: {
-    marginRight: -18
+    marginRight: -18,
   },
 });
