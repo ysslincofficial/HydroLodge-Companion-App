@@ -14,7 +14,7 @@ import styles from "../../../style";
 
 // Code adapted from template at: https://www.geeksforgeeks.org/react-native/create-a-password-validator-using-react-native/
 
-export default function RegistrationPage() {
+export default function EditAccount() {
   /**
    * Router for navigation
    */
@@ -40,11 +40,11 @@ export default function RegistrationPage() {
   /**
    * State variable, disables button if waiting on async call
    */
-  //   const [isWaiting, setIsWaiting] = useState(false);
+    const [isWaiting, setIsWaiting] = useState(false);
   /**
    * State variable to display errors
    */
-  //   const [error, setError] = useState(null);
+    const [error, setError] = useState(null);
 
   //   TODO: Integrate backend when changing account info
   /**
@@ -52,38 +52,39 @@ export default function RegistrationPage() {
    * If a 200 is returned, the user is returned back to the log in page
    * to log in.
    */
-  //   const EditAccountInfo = async () => {
-  //     console.log("register()");
-  //     setIsWaiting(true);
-  //     api
-  //       .post("/HydroLodge/newUser", {
-  //         FirstName: firstName,
-  //         LastName: lastName,
-  //         EmailAddress: email,
-  //         // AccountPassword: password,
-  //       })
-  //       .then(async function (response) {
-  //         // handle 200s
-  //         console.log("register() response");
-  //         console.log(response.data);
-  //         router.dismiss();
-  //       })
-  //       .catch(function (error) {
-  //         // handle error reponses
-  //         console.log("register() error");
-  //         if (error.hasOwnProperty("response")) {
-  //           console.log(error.response.data);
-  //           setError(error.response.data.message);
-  //         } else {
-  //           // if the connection times out, there won't be a response.
-  //           console.log("ERROR: Server cannot be reached");
-  //           setError("Server cannot be reached!");
-  //         }
-  //       })
-  //       .finally(function () {
-  //         setIsWaiting(false);
-  //       });
-  //   };
+  //fix this. is only code that was copied from register(). needs to be adapted
+    const EditAccountInfo = async () => {
+      console.log("register()");
+      setIsWaiting(true);
+      api
+        .post("/HydroLodge/newUser", {
+          FirstName: firstName,
+          LastName: lastName,
+          EmailAddress: email,
+          // AccountPassword: password,
+        })
+        .then(async function (response) {
+          // handle 200s
+          console.log("register() response");
+          console.log(response.data);
+          router.dismiss();
+        })
+        .catch(function (error) {
+          // handle error reponses
+          console.log("register() error");
+          if (error.hasOwnProperty("response")) {
+            console.log(error.response.data);
+            setError(error.response.data.message);
+          } else {
+            // if the connection times out, there won't be a response.
+            console.log("ERROR: Server cannot be reached");
+            setError("Server cannot be reached!");
+          }
+        })
+        .finally(function () {
+          setIsWaiting(false);
+        });
+    };
 
   //Booleans to for error handling and disable state for Register button
   const invalidFirstName =
@@ -224,12 +225,12 @@ export default function RegistrationPage() {
         )}
       </View>
       <View style={[localStyles.buttonContainer]}>
-        {/* Register Button only enabled once password criteria met and passwords match
-        {error && <Text style={styles.errorMessage}>{error}</Text>} */}
+        {/* Register Button only enabled once password criteria met and passwords match */}
+        {error && <Text style={styles.errorMessage}>{error}</Text>}
         <ButtonHalfWidthNarrow
           text="SAVE"
-          //   disabled={anyInvalid || isWaiting}
-          disabled={anyInvalid}
+            disabled={anyInvalid || isWaiting}
+          // disabled={anyInvalid}
           style={anyInvalid ? { backgroundColor: "grey" } : undefined}
           onPress={()=>router.navigate('/screens/account/account-information')}
       

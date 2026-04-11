@@ -1,24 +1,23 @@
+import api from "@/src/api/client";
+import AddButton from "@/src/components/buttons/add-button";
+import ButtonFull from "@/src/components/buttons/button-full-width";
 import NavBar from "@/src/components/nav-bar/nav-bar";
+import style from "@/src/style";
 import { useRouter } from "expo-router";
+import { useEffect, useState } from "react";
 import {
-  View,
-  Text,
-  Button,
+  FlatList,
   StyleSheet,
+  Text,
   useWindowDimensions,
-  FlatList
+  View
 } from "react-native";
 import {
   SafeAreaView,
   useSafeAreaInsets,
 } from "react-native-safe-area-context";
-import style from "@/src/style";
-import ButtonFull from "@/src/components/buttons/button-full-width";
-import AddButton from "@/src/components/buttons/add-button";
-import { useEffect, useState } from "react";
-import api from "@/src/api/client";
-import { _USER_ACCOUNT_ID } from "../../../../utils/constants";
 import { getUserAccountID } from "../../../../utils/functions";
+import { useIsFocused } from "@react-navigation/native";
 
 export default function UserUnits() {
   /**
@@ -48,6 +47,7 @@ export default function UserUnits() {
    */
   const [units, setUnits] = useState([])
 
+  const isFocused = useIsFocused()
   /**
    * This effect runs once on the first render to retrieve an
    * array of units associated with the userAccountID value
@@ -55,6 +55,8 @@ export default function UserUnits() {
    * array to the units state variable for the FlatList to render
    */
   useEffect(() => {
+    if(!isFocused) return 
+  
     console.log("EFFECT: Get user units")
     async function getUserUnits() {
       try {
@@ -80,7 +82,7 @@ export default function UserUnits() {
       }
     }
     getUserUnits()
-  }, [])
+  }, [isFocused])
   
   /**
    * Callback for navigation. Includes the selected unit ID, can be accessed in 
@@ -92,6 +94,7 @@ export default function UserUnits() {
       pathname: "/screens/plant-monitoring/user-level/unit-level/unit-plants-sensor-data",
       params: {
         UnitID: id
+        
       }
     })
   }
