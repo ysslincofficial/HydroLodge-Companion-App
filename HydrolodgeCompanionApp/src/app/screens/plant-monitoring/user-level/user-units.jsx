@@ -1,23 +1,21 @@
+import api from "@/src/api/client";
+import AddButton from "@/src/components/buttons/add-button";
+import ButtonFull from "@/src/components/buttons/button-full-width";
 import NavBar from "@/src/components/nav-bar/nav-bar";
+import style from "@/src/style";
 import { useRouter } from "expo-router";
+import { useEffect, useState } from "react";
 import {
-  View,
-  Text,
-  Button,
+  FlatList,
   StyleSheet,
+  Text,
   useWindowDimensions,
-  FlatList
+  View
 } from "react-native";
 import {
   SafeAreaView,
   useSafeAreaInsets,
 } from "react-native-safe-area-context";
-import style from "@/src/style";
-import ButtonFull from "@/src/components/buttons/button-full-width";
-import AddButton from "@/src/components/buttons/add-button";
-import { useEffect, useState } from "react";
-import api from "@/src/api/client";
-import { _USER_ACCOUNT_ID } from "../../../../utils/constants";
 import { getUserAccountID } from "../../../../utils/functions";
 import { useIsFocused } from "@react-navigation/native";
 
@@ -96,6 +94,7 @@ export default function UserUnits() {
       pathname: "/screens/plant-monitoring/user-level/unit-level/unit-plants-sensor-data",
       params: {
         UnitID: id
+        
       }
     })
   }
