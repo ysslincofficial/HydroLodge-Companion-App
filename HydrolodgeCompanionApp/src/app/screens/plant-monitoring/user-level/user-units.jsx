@@ -19,6 +19,7 @@ import { useEffect, useState } from "react";
 import api from "@/src/api/client";
 import { _USER_ACCOUNT_ID } from "../../../../utils/constants";
 import { getUserAccountID } from "../../../../utils/functions";
+import { useIsFocused } from "@react-navigation/native";
 
 export default function UserUnits() {
   /**
@@ -48,6 +49,7 @@ export default function UserUnits() {
    */
   const [units, setUnits] = useState([])
 
+  const isFocused = useIsFocused()
   /**
    * This effect runs once on the first render to retrieve an
    * array of units associated with the userAccountID value
@@ -55,6 +57,8 @@ export default function UserUnits() {
    * array to the units state variable for the FlatList to render
    */
   useEffect(() => {
+    if(!isFocused) return 
+  
     console.log("EFFECT: Get user units")
     async function getUserUnits() {
       try {
@@ -80,7 +84,7 @@ export default function UserUnits() {
       }
     }
     getUserUnits()
-  }, [])
+  }, [isFocused])
   
   /**
    * Callback for navigation. Includes the selected unit ID, can be accessed in 
